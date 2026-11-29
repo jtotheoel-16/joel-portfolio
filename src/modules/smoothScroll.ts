@@ -12,7 +12,7 @@ export function initSmoothScroll(): Lenis | null {
   if (prefersReducedMotion()) return null;
 
   lenis = new Lenis({
-    lerp: 0.15,
+    lerp: 0.165,
     wheelMultiplier: 1,
     smoothWheel: true,
   });
