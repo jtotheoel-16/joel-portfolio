@@ -1,7 +1,7 @@
 /* =========================================================
    Case-study deck
    ---------------------------------------------------------
-   Desktop: a 1260×709 (Figma) stage that scales to fit the window. Inside it, every size is written
+   Desktop: a 1260×709 (Figma) stage, always as wide as the header bar. Inside it, every size is written
    in Figma pixels times --u (1/1260 of the deck width), so slides scale exactly like the design.
    Mobile (<768px): the deck fills the screen height, the arrows sit below it, and layouts re-flow.
 
@@ -25,15 +25,14 @@
 
 .case-study main {
   gap: 0;
+  margin-top: 24px; /* header → deck */
 }
 
 .deck {
   --u: calc(100cqw / 1260);
-  --deck-chrome: 235px; /* page padding + header + gap + breathing room below */
   position: relative;
-  width: min(100%, max(640px, calc((100svh - var(--deck-chrome)) * 1260 / 709)));
+  width: 100%; /* always as wide as the header bar */
   aspect-ratio: 1260 / 709;
-  margin-inline: auto;
   border-radius: 16px;
   overflow: hidden;
   isolation: isolate;
