@@ -115,10 +115,34 @@
     opacity 0.45s ease,
     transform 0.6s var(--ease-liquid);
 }
-.slide.is-active [data-step] {
+.deck.is-ready .slide.is-active [data-step] {
   opacity: 1;
   transform: none;
-  transition-delay: calc(110ms + var(--i, 0) * 70ms);
+  transition-delay: calc(var(--intro, 0ms) + 110ms + var(--i, 0) * 70ms);
+}
+
+/* Page load: the stage grows in like the home page's hero video, then the footer floats up.
+   (html.anim is only set when the visitor hasn't asked for reduced motion.) */
+@keyframes deck-stage-in {
+  from {
+    opacity: 0;
+    transform: translateY(24px) scale(0.94);
+  }
+}
+@keyframes deck-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+}
+html.anim .deck__stage {
+  animation: deck-stage-in 1.4s cubic-bezier(0.16, 1, 0.3, 1) 0.1s both; /* GSAP expo.out */
+}
+html.anim .case-study .site-footer {
+  animation: deck-fade-up 1.2s cubic-bezier(0.16, 1, 0.3, 1) 0.5s both;
+}
+html.anim .deck__progress {
+  animation: deck-fade-up 1.2s cubic-bezier(0.16, 1, 0.3, 1) 0.3s both;
 }
 
 .no-anim .slide,
@@ -632,6 +656,13 @@
   }
   .deck__nav {
     order: 2;
+  }
+  /* The stage is display: contents here, so animate its parts instead. */
+  html.anim .deck__slides {
+    animation: deck-stage-in 1.4s cubic-bezier(0.16, 1, 0.3, 1) 0.1s both;
+  }
+  html.anim .deck__nav {
+    animation: deck-fade-up 1.2s cubic-bezier(0.16, 1, 0.3, 1) 0.35s both;
   }
   .deck__nav,
   .deck[data-theme='dark'] .deck__nav {

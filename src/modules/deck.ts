@@ -106,8 +106,17 @@ export function initDeck(root: HTMLElement): void {
     if (location.hash !== `#${i + 1}`) history.replaceState(null, '', `#${i + 1}`); // tidy unknown hashes
   });
 
-  // First paint: show the linked slide without animating in from the side.
+  // First paint: show the linked slide without sliding in from the side…
   root.classList.add('no-anim');
   go(fromHash(), { updateHash: location.hash !== '' });
   requestAnimationFrame(() => requestAnimationFrame(() => root.classList.remove('no-anim')));
+
+  // …then, once fonts are ready, build its content in just after the stage has grown in
+  // (the same load-in the home page gives its hero). Later slides use the normal short delay.
+  const fontsReady = document.fonts?.ready ?? Promise.resolve();
+  Promise.race([fontsReady, new Promise((r) => setTimeout(r, 1000))]).then(() => {
+    root.style.setProperty('--intro', '450ms');
+    root.classList.add('is-ready');
+    setTimeout(() => root.style.removeProperty('--intro'), 1600);
+  });
 }

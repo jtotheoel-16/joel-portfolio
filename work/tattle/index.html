@@ -16,6 +16,12 @@
     <link rel="icon" href="/images/avatar.webp" type="image/webp" />
     <link rel="preload" href="/fonts/suisse-book.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/suisse-bold.woff2" as="font" type="font/woff2" crossorigin />
+    <script>
+      // Same as the home page: hide build-in elements before first paint only when we will animate them in.
+      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        document.documentElement.classList.add('anim');
+      }
+    </script>
     <script type="module" src="/src/case-study.ts"></script>
   </head>
   <body class="case-study">

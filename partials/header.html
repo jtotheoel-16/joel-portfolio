@@ -1,4 +1,11 @@
 <header class="site-header" data-header>
+  <!-- "Gooey" filter for the nav hover: blurs shapes together and re-sharpens the edge so they merge like liquid. -->
+  <svg class="sr-only" aria-hidden="true" focusable="false">
+    <filter id="goo" color-interpolation-filters="sRGB">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="5" result="blur" />
+      <feColorMatrix in="blur" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 22 -10" />
+    </filter>
+  </svg>
   <div class="site-header__panel">
   <div class="site-header__bar">
     <a class="site-header__hello" href="{{home}}" aria-label="Joel Kennedy, home">
