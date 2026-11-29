@@ -17,6 +17,7 @@
    Themes (data-theme on the slide): dark · light · title
    Decoration: <span class="glow" style="--gx: 590; --gy: -36"> puts an accent glow centered at that
    Figma coordinate (inside the slide's 1180×629 content box).
+   Consecutive slides with the same theme and glows keep their background still; only the text changes.
    ========================================================= */
 
 [hidden] {
@@ -118,7 +119,30 @@
 .deck.is-ready .slide.is-active [data-step] {
   opacity: 1;
   transform: none;
-  transition-delay: calc(var(--intro, 0ms) + 110ms + var(--i, 0) * 70ms);
+  transition-delay: calc(var(--intro, 0ms) + var(--swap, 0ms) + 110ms + var(--i, 0) * 70ms);
+}
+
+/* Neighbouring slides with the same background: no cross-fade or drift. The background stays still,
+   the outgoing text fades out on a transparent copy of the old slide, then the new text fades up. */
+.deck.same-bg {
+  --swap: 140ms;
+}
+.deck.same-bg .slide {
+  transition: none;
+  transform: none;
+}
+.deck.same-bg .slide.is-leaving {
+  z-index: 2;
+  opacity: 1;
+  visibility: visible;
+  background: transparent;
+}
+.deck.same-bg .slide.is-leaving .glow {
+  opacity: 0;
+}
+.slide.is-leaving [data-step] {
+  transform: none;
+  transition: opacity 0.18s ease;
 }
 
 /* Page load: the stage grows in like the home page's hero video, then the footer floats up.

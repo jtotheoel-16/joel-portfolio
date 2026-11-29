@@ -11,6 +11,9 @@
  *     [data-deck-status]         visually hidden "Slide 3 of 17" for screen readers
  *
  * Navigation: ←/→ keys, the arrow buttons, or a horizontal swipe. Each slide has its own URL hash (#1, #2…).
+ *
+ * Transitions: slides cross-fade, except when two neighbours share a background (same data-theme and the
+ * same glows, or the same data-bg value). Then the background stays put and only the text swaps.
  */
 export function initDeck(root: HTMLElement): void {
   const slides = Array.from(root.querySelectorAll<HTMLElement>('[data-slide]'));
@@ -23,6 +26,13 @@ export function initDeck(root: HTMLElement): void {
   const status = root.querySelector<HTMLElement>('[data-deck-status]');
   const last = slides.length - 1;
   let index = -1;
+  let leaving: HTMLElement | null = null;
+  let leaveTimer = 0;
+
+  // A slide's background identity: explicit data-bg, or its theme plus the position of any glows.
+  const bgKey = (slide: HTMLElement): string =>
+    slide.dataset.bg ??
+    [slide.dataset.theme ?? 'light', ...Array.from(slide.querySelectorAll(':scope > .glow'), (g) => g.getAttribute('style') ?? '')].join('|');
 
   // Number each slide's build-in steps so CSS can stagger them (transition-delay uses --i).
   slides.forEach((slide, n) => {
@@ -38,7 +48,22 @@ export function initDeck(root: HTMLElement): void {
   function go(target: number, { updateHash = true } = {}): void {
     const i = Math.max(0, Math.min(last, target));
     if (i === index) return;
+    const from = index;
     index = i;
+
+    // Same background → keep it still: the old slide stays on top (transparent) while its text fades out.
+    const sameBg = from >= 0 && bgKey(slides[from]) === bgKey(slides[i]);
+    root.classList.toggle('same-bg', sameBg);
+    window.clearTimeout(leaveTimer);
+    leaving?.classList.remove('is-leaving');
+    leaving = sameBg ? slides[from] : null;
+    if (leaving) {
+      leaving.classList.add('is-leaving');
+      leaveTimer = window.setTimeout(() => {
+        leaving?.classList.remove('is-leaving');
+        leaving = null;
+      }, 450);
+    }
 
     slides.forEach((slide, n) => {
       const active = n === i;
