@@ -32,13 +32,18 @@
   --u: calc(100cqw / 1260);
   position: relative;
   width: 100%; /* always as wide as the header bar */
+  container-type: inline-size;
+  touch-action: pan-y;
+  color: var(--c-ink);
+}
+
+/* The slide area (slides + desktop arrows); the progress bar sits just below it. */
+.deck__stage {
+  position: relative;
   aspect-ratio: 1260 / 709;
   border-radius: 16px;
   overflow: hidden;
   isolation: isolate;
-  container-type: inline-size;
-  touch-action: pan-y;
-  color: var(--c-ink);
 }
 
 .deck img {
@@ -141,24 +146,17 @@
   );
 }
 
-/* ---------- Progress bar ---------- */
+/* ---------- Progress bar (below the slide, 4px gap) ---------- */
 .deck__progress {
-  position: absolute;
-  z-index: 3;
-  top: calc(var(--u) * 8);
-  left: calc(var(--u) * 8);
-  right: calc(var(--u) * 8);
-  height: max(4px, calc(var(--u) * 6));
+  height: 6px;
+  margin-top: 4px;
   border-radius: 16px;
   overflow: hidden;
-  background: rgba(0, 0, 0, 0.07);
-  transition: opacity 0.35s ease, background-color 0.35s ease;
-}
-.deck[data-theme='dark'] .deck__progress {
-  background: rgba(255, 255, 255, 0.2);
+  background: rgba(0, 0, 0, 0.08);
+  transition: opacity 0.35s ease;
 }
 .deck.is-first .deck__progress {
-  opacity: 0;
+  opacity: 0; /* hidden on the title slide; keeps its space so nothing shifts */
 }
 .deck__progress span {
   display: block;
@@ -610,7 +608,7 @@
   }
   .deck__slides {
     position: relative;
-    height: max(440px, calc(100svh - 280px));
+    height: max(440px, calc(100svh - 290px)); /* leaves room for progress bar + arrows + footer */
     border-radius: 16px;
     overflow: hidden;
   }
@@ -621,11 +619,19 @@
     transform: scale(1.8);
   }
 
+  /* Mobile order: slide, progress bar (4px below), then the arrow buttons. */
+  .deck__stage {
+    display: contents;
+  }
+  .deck__slides {
+    order: 0;
+  }
   .deck__progress {
-    top: 8px;
-    left: 8px;
-    right: 8px;
-    height: 6px;
+    order: 1;
+    margin-top: -4px; /* 8px flex gap − 4px */
+  }
+  .deck__nav {
+    order: 2;
   }
   .deck__nav,
   .deck[data-theme='dark'] .deck__nav {
