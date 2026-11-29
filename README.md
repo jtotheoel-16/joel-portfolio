@@ -26,6 +26,23 @@ public/                    fonts, images, video (served as-is)
 - Anything with `data-reveal` animates in on scroll; `data-reveal-stagger` staggers its children.
 - Motion turns off automatically for visitors with *Reduce motion* enabled.
 
+## Case studies
+
+Each case study is a slide deck at `work/<name>/index.html` (see `work/tattle/` for the template).
+
+- **Navigation:** ←/→ keys, the on-screen arrows, or swiping on touch screens. Each slide has its own link (`/work/tattle/#5`).
+- **Header and footer** are shared from `partials/` through a small include in `vite.config.ts`, so edit them in one place.
+- **Logic and styles:** `src/modules/deck.ts` (behavior) and `src/styles/deck.css` (layouts, documented at the top of the file).
+
+### Add a new case study
+
+1. Copy `work/tattle/` to `work/<name>/`.
+2. On the `<html>` tag, set `--page-bg` (the color around the card) and `--accent` (progress bar, eyebrows, highlights).
+3. Edit the slides. Each `<article class="slide …">` is one slide. Pick a layout class (`slide--statement`, `slide--cards`, `slide--logo`, `slide--equation`, `slide--identity`, `slide--cta`, `slide--closing`) and a `data-theme` (`dark`, `light` or `title`). Mark the elements that should fade in with `data-step`.
+4. Put images in `public/images/work/<name>/`.
+5. Add the page to `build.rollupOptions.input` in `vite.config.ts`.
+6. Point the home page card at `./work/<name>/`, and set the previous study's "Next study" link.
+
 ## Deploy
 
 **Vercel (testing):** import the repo in Vercel. The framework preset is *Vite*, the build command is `npm run build`, and the output directory is `dist`.

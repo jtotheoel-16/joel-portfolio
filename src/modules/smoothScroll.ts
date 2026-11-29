@@ -43,24 +43,37 @@ export function scrollToTarget(selector: string): void {
   target.focus({ preventScroll: true });
 }
 
-/** Wire every [data-scroll-to] link (e.g. About → "A born hybrid"). */
+/**
+ * Smooth-scroll in-page links (e.g. About → "A born hybrid"). Any link whose URL points at this
+ * page with a #hash that exists here is handled; links to other pages navigate normally.
+ */
 export function initAnchorLinks(onNavigate?: () => void): void {
-  document.querySelectorAll<HTMLAnchorElement>('[data-scroll-to]').forEach((link) => {
+  document.querySelectorAll<HTMLAnchorElement>('a[href*="#"]').forEach((link) => {
+    const url = new URL(link.href, location.href);
+    if (url.pathname !== location.pathname || url.hash.length < 2) return;
+
     link.addEventListener('click', (event) => {
-      const selector = link.dataset.scrollTo;
-      if (!selector) return;
       event.preventDefault();
       onNavigate?.();
-      scrollToTarget(selector);
-      history.replaceState(null, '', selector);
+      if (url.hash === '#top') {
+        if (lenis) lenis.scrollTo(0, { duration: 1.2 });
+        else window.scrollTo({ top: 0, behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
+        return;
+      }
+      if (!document.querySelector(url.hash)) return;
+      scrollToTarget(url.hash);
+      history.replaceState(null, '', url.hash);
     });
   });
+}
 
-  document.querySelectorAll<HTMLAnchorElement>('a[href="#top"]').forEach((link) => {
-    link.addEventListener('click', (event) => {
-      event.preventDefault();
-      if (lenis) lenis.scrollTo(0, { duration: 1.2 });
-      else window.scrollTo({ top: 0, behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
-    });
-  });
+/** Arriving from another page with a #hash (e.g. a case study's "About" link): glide to it once laid out. */
+export function scrollToHashOnArrival(): void {
+  const hash = location.hash;
+  if (hash.length < 2 || hash === '#top' || !document.querySelector(hash)) return;
+  history.scrollRestoration = 'manual';
+  window.scrollTo(0, 0);
+  const go = () => setTimeout(() => scrollToTarget(hash), 150);
+  const fontsReady = document.fonts?.ready ?? Promise.resolve();
+  Promise.all([fontsReady, new Promise((r) => (document.readyState === 'complete' ? r(null) : addEventListener('load', r, { once: true })))]).then(go);
 }

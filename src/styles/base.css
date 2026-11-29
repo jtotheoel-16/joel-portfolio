@@ -7,7 +7,7 @@
 html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
-  background: var(--c-mint);
+  background: var(--page-bg);
 }
 
 /* Lenis smooth scroll */
@@ -25,7 +25,7 @@ html.lenis body {
 body {
   margin: 0;
   min-height: 100vh;
-  background: var(--c-mint);
+  background: var(--page-bg);
   color: var(--c-ink);
   font-family: var(--f-sans);
   -webkit-font-smoothing: antialiased;

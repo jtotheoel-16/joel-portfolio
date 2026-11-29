@@ -1,0 +1,285 @@
+<!doctype html>
+<!--
+  Case study template.
+  To make a new study: copy this folder, change the two colors on <html> (--page-bg around the card,
+  --accent for the progress bar, eyebrows and highlights), then edit the slides below. Each <article
+  class="slide"> is one slide; its layout class (slide--statement, slide--cards, …) is documented in
+  src/styles/deck.css. Finally add the page to build.rollupOptions.input in vite.config.ts.
+-->
+<html lang="en" style="--page-bg: #dad5f2; --accent: #8c89fa">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Tattle App — Joel Kennedy</title>
+    <meta name="description" content="Tattle: an app that brings transparency, trust, and talent to the tattooing experience. A case study by Joel Kennedy." />
+    <meta name="theme-color" content="#dad5f2" />
+    <link rel="icon" href="/images/avatar.webp" type="image/webp" />
+    <link rel="preload" href="/fonts/suisse-book.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/suisse-bold.woff2" as="font" type="font/woff2" crossorigin />
+    <script type="module" src="/src/case-study.ts"></script>
+  </head>
+  <body class="case-study">
+    <a class="skip-link" href="#deck">Skip to case study</a>
+
+    <div class="page" id="top">
+      <div class="card">
+        <!-- @include partials/header.html home="../../" root="../../" -->
+
+        <main id="main">
+          <section class="deck" id="deck" data-deck aria-roledescription="carousel" aria-label="Tattle App case study">
+            <div class="deck__progress" aria-hidden="true"><span data-deck-progress></span></div>
+
+            <div class="deck__slides" aria-live="polite">
+              <!-- 1 · Title -->
+              <article class="slide slide--title" data-slide data-theme="title" aria-roledescription="slide">
+                <div class="slide__inner">
+                  <p class="slide__pill" data-step>2-3 min read</p>
+                  <h1 class="slide__title" data-step>Tattle App</h1>
+                  <p class="slide__intro" data-step>An app that brings transparency, trust, and talent to the tattooing experience.</p>
+                  <dl class="slide__details" data-step>
+                    <div><dt>Team</dt><dd>General Assembly Course</dd></div>
+                    <div><dt>Year</dt><dd>2023</dd></div>
+                    <div><dt>Role</dt><dd>Creative Director, Product&nbsp;Designer</dd></div>
+                  </dl>
+                </div>
+              </article>
+
+              <!-- 2–6 · Statements (dark) -->
+              <article class="slide slide--statement" data-slide data-theme="dark" aria-roledescription="slide">
+                <div class="slide__inner">
+                  <p class="slide__text" data-step>The art of tattooing dates back thousands of years.</p>
+                </div>
+              </article>
+
+              <article class="slide slide--statement" data-slide data-theme="dark" aria-roledescription="slide">
+                <div class="slide__inner">
+                  <p class="slide__text" data-step>But while the methods, tools <br class="d-only" />and culture have evolved,</p>
+                </div>
+              </article>
+
+              <article class="slide slide--statement" data-slide data-theme="dark" aria-roledescription="slide">
+                <div class="slide__inner">
+                  <p class="slide__text" data-step>The experience hasn’t.</p>
+                </div>
+              </article>
+
+              <article class="slide slide--statement" data-slide data-theme="dark" aria-roledescription="slide">
+                <div class="slide__inner">
+                  <p class="slide__text" data-step>And it’s hurting the art.</p>
+                  <p class="slide__text" data-step>
+                    Tattoo removal is projected to be a <br class="d-only" /><span class="accent">$4.8bn</span> industry this year.*
+                  </p>
+                </div>
+              </article>
+
+              <article class="slide slide--statement" data-slide data-theme="dark" aria-roledescription="slide">
+                <span class="glow" style="--gx: 799; --gy: 653" aria-hidden="true"></span>
+                <div class="slide__inner">
+                  <p class="slide__eyebrow" data-step>The Problem</p>
+                  <p class="slide__text" data-step>The tattoo process is stressful, vague, <br class="d-only" />and out of touch with modern tattoo culture.</p>
+                </div>
+              </article>
+
+              <!-- 7–8 · Research (light) -->
+              <article class="slide slide--statement" data-slide data-theme="light" aria-roledescription="slide">
+                <span class="glow" style="--gx: 590; --gy: -36" aria-hidden="true"></span>
+                <div class="slide__inner">
+                  <p class="slide__text" data-step>So I did some research. <br />A comprehensive competitive audit. <br />One-on-one interviews.</p>
+                </div>
+              </article>
+
+              <article class="slide slide--statement" data-slide data-theme="light" aria-roledescription="slide">
+                <span class="glow" style="--gx: 296; --gy: 534" aria-hidden="true"></span>
+                <div class="slide__inner">
+                  <p class="slide__eyebrow" data-step>Key Insight</p>
+                  <p class="slide__text" data-step>The most painful part of a tattoo? <br />Isn’t the needle.</p>
+                </div>
+              </article>
+
+              <!-- 9 · Three pain points -->
+              <article class="slide slide--cards" data-slide data-theme="light" aria-roledescription="slide">
+                <span class="glow" style="--gx: 575; --gy: 254" aria-hidden="true"></span>
+                <div class="slide__inner">
+                  <ul class="cards">
+                    <li class="card-item" data-step><p class="card-item__title">It’s hard to find great <span class="highlight">talent</span></p></li>
+                    <li class="card-item" data-step><p class="card-item__title">There isn’t much <span class="highlight">transparency</span></p></li>
+                    <li class="card-item" data-step><p class="card-item__title">There’s a real lack of <span class="highlight">trust</span></p></li>
+                  </ul>
+                </div>
+              </article>
+
+              <!-- 10 · Solution -->
+              <article class="slide slide--statement" data-slide data-theme="dark" aria-roledescription="slide">
+                <span class="glow" style="--gx: 799; --gy: 653" aria-hidden="true"></span>
+                <div class="slide__inner">
+                  <p class="slide__eyebrow" data-step>The Solution</p>
+                  <p class="slide__text" data-step>An app that brings transparency, trust, and talent <br class="d-only" />to the tattoo experience.</p>
+                </div>
+              </article>
+
+              <!-- 11 · Pain points → features -->
+              <article class="slide slide--cards slide--cards-features" data-slide data-theme="light" aria-roledescription="slide">
+                <span class="glow" style="--gx: 575; --gy: 254" aria-hidden="true"></span>
+                <div class="slide__inner">
+                  <ul class="cards">
+                    <li class="card-item" data-step>
+                      <p class="card-item__title">It’s hard to find great <span class="highlight">talent</span></p>
+                      <div class="card-item__features">
+                        <p>Features</p>
+                        <ul><li>Artist Matcher</li><li>Hand-picked Artists</li><li>Onboarding</li></ul>
+                      </div>
+                    </li>
+                    <li class="card-item" data-step>
+                      <p class="card-item__title">There isn’t much <span class="highlight">transparency</span></p>
+                      <div class="card-item__features">
+                        <p>Features</p>
+                        <ul><li>Detailed Artist Profiles</li><li>Artist Process</li><li>Curated Content</li></ul>
+                      </div>
+                    </li>
+                    <li class="card-item" data-step>
+                      <p class="card-item__title">There’s a real lack of <span class="highlight">trust</span></p>
+                      <div class="card-item__features">
+                        <p>Features</p>
+                        <ul><li>Verified Tattoo Licenses</li></ul>
+                      </div>
+                    </li>
+                  </ul>
+                </div>
+              </article>
+
+              <!-- 12 · Wordmark -->
+              <article class="slide slide--logo" data-slide data-theme="dark" aria-roledescription="slide">
+                <span class="glow" style="--gx: 316; --gy: 117" aria-hidden="true"></span>
+                <span class="glow" style="--gx: 906; --gy: 744" aria-hidden="true"></span>
+                <div class="slide__inner">
+                  <img class="slide__logo slide__logo--wordmark" src="/images/work/tattle/wordmark.svg" alt="Tattle" width="632" height="200" loading="lazy" data-step />
+                  <p class="slide__caption" data-step>(Because we’re all about sharing the secrets to great ink)</p>
+                </div>
+              </article>
+
+              <!-- 13 · Mark -->
+              <article class="slide slide--logo" data-slide data-theme="dark" aria-roledescription="slide">
+                <div class="slide__inner">
+                  <img class="slide__logo slide__logo--mark" src="/images/work/tattle/mark.svg" alt="Tattle mark: three ink drops" width="296" height="200" loading="lazy" data-step />
+                </div>
+              </article>
+
+              <!-- 14 · Ink + T = mark -->
+              <article class="slide slide--equation" data-slide data-theme="dark" aria-roledescription="slide">
+                <div class="slide__inner">
+                  <div class="equation">
+                    <figure class="equation__item equation__item--ink" data-step>
+                      <img src="/images/work/tattle/ink.svg" alt="Ink drop" width="112" height="160" loading="lazy" />
+                      <figcaption>Ink</figcaption>
+                    </figure>
+                    <span class="equation__op" aria-hidden="true" data-step>+</span>
+                    <figure class="equation__item equation__item--t" data-step>
+                      <img src="/images/work/tattle/t.svg" alt="Letter T built from a grid" width="160" height="160" loading="lazy" />
+                      <figcaption>Tattle<br />Trust<br />Talent<br />Transparency</figcaption>
+                    </figure>
+                    <span class="equation__op" aria-hidden="true" data-step>=</span>
+                    <figure class="equation__item equation__item--mark" data-step>
+                      <img src="/images/work/tattle/mark-eq.svg" alt="Tattle mark" width="237" height="160" loading="lazy" />
+                      <figcaption>
+                        <ol class="equation__labels">
+                          <li><span>01</span>Trust</li>
+                          <li><span>02</span>Talent</li>
+                          <li><span>03</span>Transparency</li>
+                        </ol>
+                      </figcaption>
+                    </figure>
+                  </div>
+                </div>
+              </article>
+
+              <!-- 15 · Visual identity -->
+              <article class="slide slide--identity" data-slide data-theme="dark" aria-roledescription="slide">
+                <div class="slide__inner">
+                  <div class="identity">
+                    <div class="identity__left">
+                      <section class="identity__group" data-step>
+                        <h3 class="identity__label">Gradients</h3>
+                        <div class="identity__gradients">
+                          <img src="/images/work/tattle/gradient-1.webp" alt="Eggshell to eggplant gradient" width="300" height="169" loading="lazy" />
+                          <img src="/images/work/tattle/gradient-2.webp" alt="Highlighter to eggplant gradient" width="300" height="169" loading="lazy" />
+                          <img src="/images/work/tattle/gradient-3.webp" alt="Eggplant to highlighter gradient" width="300" height="169" loading="lazy" />
+                          <img src="/images/work/tattle/gradient-4.webp" alt="Midnight to eggplant gradient" width="300" height="169" loading="lazy" />
+                        </div>
+                      </section>
+                      <h2 class="identity__headline" data-step>
+                        <img src="/images/work/tattle/icon-identity.svg" alt="" width="36" height="24" loading="lazy" />
+                        Visual Identity
+                      </h2>
+                    </div>
+                    <div class="identity__right">
+                      <section class="identity__group" data-step>
+                        <h3 class="identity__label">Type</h3>
+                        <p class="identity__type identity__type--vogue">Very Vogue Display</p>
+                        <p class="identity__type identity__type--satoshi">Satoshi</p>
+                      </section>
+                      <section class="identity__group" data-step>
+                        <h3 class="identity__label">Colors</h3>
+                        <div class="swatches">
+                          <div class="swatches__col swatches__col--tall">
+                            <p class="swatch" style="--c: #8c89fa; --t: #fff">Eggplant<br />#8C89FA</p>
+                            <p class="swatch" style="--c: #f9faee; --t: #545454">Eggshell<br />#F9FAEE</p>
+                            <p class="swatch swatch--outline" style="--c: #000; --t: #c2c2bc">Midnight<br />#000000</p>
+                          </div>
+                          <div class="swatches__col">
+                            <p class="swatch" style="--c: #f3df26; --t: #616161">Highlighter<br />#F3DF26</p>
+                            <p class="swatch" style="--c: #ddded5; --t: #545454">Eggshell Tint 1<br />#DDDED5</p>
+                            <p class="swatch" style="--c: #c2c2bc; --t: #545454">Eggshell Tint 2<br />#C2C2BC</p>
+                            <p class="swatch" style="--c: #545454; --t: #c2c2bc">Greyscale<br />#545454</p>
+                          </div>
+                        </div>
+                      </section>
+                    </div>
+                  </div>
+                </div>
+              </article>
+
+              <!-- 16 · Prototype -->
+              <article class="slide slide--cta" data-slide data-theme="light" aria-roledescription="slide">
+                <span class="glow" style="--gx: 590; --gy: -36" aria-hidden="true"></span>
+                <div class="slide__inner">
+                  <a
+                    class="slide__cta"
+                    href="https://www.figma.com/proto/puD6GKMmgfPOCylpEzrSfK/Prototype?type=design&amp;node-id=166-250&amp;t=tfEjwnF3O0iApjS6-1&amp;scaling=scale-down&amp;page-id=0%3A1&amp;starting-point-node-id=1%3A108&amp;show-proto-sidebar=1&amp;mode=design"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    data-step
+                    >Prototype ↗</a
+                  >
+                </div>
+              </article>
+
+              <!-- 17 · Closing -->
+              <article class="slide slide--closing" data-slide data-theme="light" aria-roledescription="slide">
+                <span class="glow" style="--gx: 590; --gy: -36" aria-hidden="true"></span>
+                <div class="slide__inner">
+                  <p class="slide__closing" data-step>Cheers</p>
+                </div>
+              </article>
+            </div>
+
+            <nav class="deck__nav" aria-label="Slides">
+              <button class="deck__btn" type="button" data-deck-prev aria-label="Previous slide">
+                <svg width="20" height="16" viewBox="16.99 12.63 22.01 14.74" aria-hidden="true"><path fill="currentColor" d="M38 20L38 19L18 19L18 20L18 21L38 21L38 20ZM17.2929 19.2929C16.9024 19.6834 16.9024 20.3166 17.2929 20.7071L23.6569 27.0711C24.0474 27.4616 24.6805 27.4616 25.0711 27.0711C25.4616 26.6805 25.4616 26.0474 25.0711 25.6569L19.4142 20L25.0711 14.3431C25.4616 13.9526 25.4616 13.3195 25.0711 12.9289C24.6805 12.5384 24.0474 12.5384 23.6569 12.9289L17.2929 19.2929Z"/></svg>
+              </button>
+              <button class="deck__btn" type="button" data-deck-next aria-label="Next slide">
+                <svg width="20" height="16" viewBox="17 12.63 22.01 14.74" aria-hidden="true"><path fill="currentColor" d="M18 20V21H38V20V19H18V20ZM38.7071 20.7071C39.0976 20.3166 39.0976 19.6834 38.7071 19.2929L32.3431 12.9289C31.9526 12.5384 31.3195 12.5384 30.9289 12.9289C30.5384 13.3195 30.5384 13.9526 30.9289 14.3431L36.5858 20L30.9289 25.6569C30.5384 26.0474 30.5384 26.6805 30.9289 27.0711C31.3195 27.4616 31.9526 27.4616 32.3431 27.0711L38.7071 20.7071Z"/></svg>
+              </button>
+              <a class="deck__btn deck__btn--next-study" href="../../#work" data-deck-next-study hidden>
+                Next study
+                <svg width="20" height="16" viewBox="17 12.63 22.01 14.74" aria-hidden="true"><path fill="currentColor" d="M18 20V21H38V20V19H18V20ZM38.7071 20.7071C39.0976 20.3166 39.0976 19.6834 38.7071 19.2929L32.3431 12.9289C31.9526 12.5384 31.3195 12.5384 30.9289 12.9289C30.5384 13.3195 30.5384 13.9526 30.9289 14.3431L36.5858 20L30.9289 25.6569C30.5384 26.0474 30.5384 26.6805 30.9289 27.0711C31.3195 27.4616 31.9526 27.4616 32.3431 27.0711L38.7071 20.7071Z"/></svg>
+              </a>
+              <p class="sr-only" data-deck-status></p>
+            </nav>
+          </section>
+        </main>
+
+        <!-- @include partials/footer.html footerAttrs="" -->
+      </div>
+    </div>
+  </body>
+</html>

@@ -1,6 +1,8 @@
 :root {
   /* Colors (Figma) */
   --c-mint: #ebf4ea;
+  /* Page color around the white card. Each case study overrides it on <html>. */
+  --page-bg: var(--c-mint);
   --c-white: #ffffff;
   --c-ink: #000000;
   --c-ink-soft: #121212;
@@ -9,6 +11,10 @@
   /* Type */
   --f-sans: 'Suisse Intl', 'Inter Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
   --f-serif: 'Perfectly Nineties', 'Inter Variable', Georgia, serif;
+  /* Case-study display faces. Very Vogue Display and Satoshi fall back until their files are added. */
+  --f-title: 'Special Gothic Expanded One', var(--f-sans);
+  --f-vogue: 'Very Vogue Display', 'Perfectly Nineties', Georgia, serif;
+  --f-satoshi: 'Satoshi', var(--f-sans);
   --f-body: 'Inter Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
 
   /* Layout (mobile first, desktop overrides below) */

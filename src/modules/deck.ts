@@ -1,0 +1,113 @@
+/**
+ * Slide deck for case studies.
+ *
+ * Markup contract (see work/tattle/index.html):
+ *   [data-deck]                  the deck
+ *     [data-slide]               one per slide, in order; optional data-theme="dark|light|title"
+ *       [data-step]              elements that fade up, in order, when their slide appears
+ *     [data-deck-progress]       progress fill
+ *     [data-deck-prev|next]      arrow buttons
+ *     [data-deck-next-study]     link shown in place of "next" on the last slide
+ *     [data-deck-status]         visually hidden "Slide 3 of 17" for screen readers
+ *
+ * Navigation: ←/→ keys, the arrow buttons, or a horizontal swipe. Each slide has its own URL hash (#1, #2…).
+ */
+export function initDeck(root: HTMLElement): void {
+  const slides = Array.from(root.querySelectorAll<HTMLElement>('[data-slide]'));
+  if (!slides.length) return;
+
+  const progress = root.querySelector<HTMLElement>('[data-deck-progress]');
+  const prev = root.querySelector<HTMLButtonElement>('[data-deck-prev]');
+  const next = root.querySelector<HTMLButtonElement>('[data-deck-next]');
+  const nextStudy = root.querySelector<HTMLAnchorElement>('[data-deck-next-study]');
+  const status = root.querySelector<HTMLElement>('[data-deck-status]');
+  const last = slides.length - 1;
+  let index = -1;
+
+  // Number each slide's build-in steps so CSS can stagger them (transition-delay uses --i).
+  slides.forEach((slide, n) => {
+    slide.setAttribute('aria-label', `${n + 1} of ${slides.length}`);
+    slide.querySelectorAll<HTMLElement>('[data-step]').forEach((el, i) => el.style.setProperty('--i', String(i)));
+  });
+
+  const fromHash = (): number => {
+    const n = Number.parseInt(location.hash.slice(1), 10);
+    return Number.isFinite(n) && n >= 1 && n <= slides.length ? n - 1 : 0;
+  };
+
+  function go(target: number, { updateHash = true } = {}): void {
+    const i = Math.max(0, Math.min(last, target));
+    if (i === index) return;
+    index = i;
+
+    slides.forEach((slide, n) => {
+      const active = n === i;
+      slide.classList.toggle('is-active', active);
+      slide.classList.toggle('is-before', n < i);
+      slide.classList.toggle('is-after', n > i);
+      slide.inert = !active;
+      slide.setAttribute('aria-hidden', String(!active));
+    });
+
+    root.dataset.theme = slides[i].dataset.theme ?? 'light';
+    root.classList.toggle('is-first', i === 0);
+    if (progress) progress.style.width = `${(i / last) * 100}%`;
+    if (prev) prev.disabled = i === 0;
+    if (next) {
+      next.disabled = i === last;
+      next.hidden = i === last && !!nextStudy;
+    }
+    if (nextStudy) nextStudy.hidden = i !== last;
+    if (status) status.textContent = `Slide ${i + 1} of ${slides.length}`;
+
+    // replaceState: moving through slides shouldn't flood the Back button's history.
+    if (updateHash) history.replaceState(null, '', `#${i + 1}`);
+  }
+
+  prev?.addEventListener('click', () => go(index - 1));
+  next?.addEventListener('click', () => go(index + 1));
+
+  document.addEventListener('keydown', (e) => {
+    if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    const el = e.target as HTMLElement | null;
+    if (el?.closest('input, textarea, select, [contenteditable="true"]')) return;
+    if (e.key === 'ArrowRight') {
+      e.preventDefault();
+      go(index + 1);
+    } else if (e.key === 'ArrowLeft') {
+      e.preventDefault();
+      go(index - 1);
+    }
+  });
+
+  // Touch swipe: a mostly-horizontal drag of 40px or more. Vertical scrolling is left to the browser.
+  let startX = 0;
+  let startY = 0;
+  let tracking = false;
+  root.addEventListener('pointerdown', (e) => {
+    if (e.pointerType === 'mouse') return;
+    tracking = true;
+    startX = e.clientX;
+    startY = e.clientY;
+  });
+  root.addEventListener('pointerup', (e) => {
+    if (!tracking) return;
+    tracking = false;
+    const dx = e.clientX - startX;
+    const dy = e.clientY - startY;
+    if (Math.abs(dx) < 40 || Math.abs(dx) < Math.abs(dy) * 1.2) return;
+    go(index + (dx < 0 ? 1 : -1));
+  });
+  root.addEventListener('pointercancel', () => (tracking = false));
+
+  window.addEventListener('hashchange', () => {
+    const i = fromHash();
+    go(i, { updateHash: false });
+    if (location.hash !== `#${i + 1}`) history.replaceState(null, '', `#${i + 1}`); // tidy unknown hashes
+  });
+
+  // First paint: show the linked slide without animating in from the side.
+  root.classList.add('no-anim');
+  go(fromHash(), { updateHash: location.hash !== '' });
+  requestAnimationFrame(() => requestAnimationFrame(() => root.classList.remove('no-anim')));
+}

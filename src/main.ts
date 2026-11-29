@@ -4,7 +4,7 @@ import './styles/fonts.css';
 import './styles/base.css';
 import './styles/sections.css';
 
-import { initSmoothScroll, initAnchorLinks } from './modules/smoothScroll';
+import { initSmoothScroll, initAnchorLinks, scrollToHashOnArrival } from './modules/smoothScroll';
 import { initReveals } from './modules/reveal';
 import { initHeroPills } from './modules/heroPills';
 import { initMobileMenu } from './modules/nav';
@@ -14,6 +14,7 @@ import { initBitesDrag } from './modules/bites';
 const menu = initMobileMenu();
 initSmoothScroll();
 initAnchorLinks(menu.close);
+scrollToHashOnArrival();
 initHeroPills();
 initReveals();
 initCaseCursor();

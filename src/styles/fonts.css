@@ -26,3 +26,10 @@
   font-style: normal; /* the face is italic by design; don't let the browser slant it again */
   font-display: swap;
 }
+@font-face {
+  font-family: 'Suisse Intl';
+  src: url('/fonts/suisse-book.woff2') format('woff2');
+  font-weight: 350; /* "Book": between Regular and Medium, used for slide body copy */
+  font-style: normal;
+  font-display: swap;
+}

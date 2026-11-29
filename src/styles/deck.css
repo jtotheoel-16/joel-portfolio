@@ -1,0 +1,882 @@
+/* =========================================================
+   Case-study deck
+   ---------------------------------------------------------
+   Desktop: a 1260×709 (Figma) stage that scales to fit the window. Inside it, every size is written
+   in Figma pixels times --u (1/1260 of the deck width), so slides scale exactly like the design.
+   Mobile (<768px): the deck fills the screen height, the arrows sit below it, and layouts re-flow.
+
+   Slide layouts (pick one per <article class="slide …">):
+     slide--title      read-time pill, big title, intro line, Team/Year/Role
+     slide--statement  optional .slide__eyebrow + one or more .slide__text paragraphs
+     slide--cards      three .card-item cards (add slide--cards-features for a "Features" list)
+     slide--logo       a centered logo image (+ optional .slide__caption)
+     slide--equation   A + B = C diagram with captions and numbered labels
+     slide--identity   gradients, type specimen and color swatches
+     slide--cta        one big outlined link button
+     slide--closing    a large sign-off word
+   Themes (data-theme on the slide): dark · light · title
+   Decoration: <span class="glow" style="--gx: 590; --gy: -36"> puts an accent glow centered at that
+   Figma coordinate (inside the slide's 1180×629 content box).
+   ========================================================= */
+
+[hidden] {
+  display: none !important;
+}
+
+.case-study main {
+  gap: 0;
+}
+
+.deck {
+  --u: calc(100cqw / 1260);
+  --deck-chrome: 235px; /* page padding + header + gap + breathing room below */
+  position: relative;
+  width: min(100%, max(640px, calc((100svh - var(--deck-chrome)) * 1260 / 709)));
+  aspect-ratio: 1260 / 709;
+  margin-inline: auto;
+  border-radius: 16px;
+  overflow: hidden;
+  isolation: isolate;
+  container-type: inline-size;
+  touch-action: pan-y;
+  color: var(--c-ink);
+}
+
+.deck img {
+  height: auto; /* width/height attributes are only for layout reservation; keep artwork proportional */
+}
+
+.deck__slides {
+  position: absolute;
+  inset: 0;
+  display: grid;
+}
+
+/* ---------- Slides ---------- */
+.slide {
+  grid-area: 1 / 1;
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.35s ease,
+    transform 0.5s var(--ease-liquid),
+    visibility 0s linear 0.5s;
+}
+.slide.is-before {
+  transform: translateX(-14px);
+}
+.slide.is-after {
+  transform: translateX(14px);
+}
+.slide.is-active {
+  z-index: 1;
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition-delay: 0s;
+}
+
+.slide[data-theme='dark'] {
+  background: #000;
+  color: #fff;
+}
+.slide[data-theme='light'] {
+  background: #f9faee;
+  color: #000;
+}
+.slide[data-theme='title'] {
+  background: linear-gradient(165deg, #f9faee 16.949%, var(--page-bg) 83.871%);
+  color: #000;
+}
+
+.slide__inner {
+  position: absolute;
+  inset: calc(var(--u) * 40);
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+/* Light build-in: each [data-step] fades up in order once its slide is active. */
+[data-step] {
+  opacity: 0;
+  transform: translateY(10px);
+  transition:
+    opacity 0.45s ease,
+    transform 0.6s var(--ease-liquid);
+}
+.slide.is-active [data-step] {
+  opacity: 1;
+  transform: none;
+  transition-delay: calc(110ms + var(--i, 0) * 70ms);
+}
+
+.no-anim .slide,
+.no-anim [data-step],
+.no-anim .deck__progress span {
+  transition: none !important;
+}
+
+.glow {
+  position: absolute;
+  z-index: 0;
+  width: calc(var(--u) * 1164);
+  aspect-ratio: 1;
+  left: calc(var(--u) * (40 + var(--gx) - 582));
+  top: calc(var(--u) * (40 + var(--gy) - 582));
+  pointer-events: none;
+  /* Approximates Figma's 484px accent circle with a 170px Gaussian blur, without a costly CSS blur. */
+  background: radial-gradient(
+    closest-side,
+    color-mix(in srgb, var(--accent) 85%, transparent) 0%,
+    color-mix(in srgb, var(--accent) 70%, transparent) 20%,
+    color-mix(in srgb, var(--accent) 35%, transparent) 45%,
+    color-mix(in srgb, var(--accent) 8%, transparent) 72%,
+    transparent 100%
+  );
+}
+
+/* ---------- Progress bar ---------- */
+.deck__progress {
+  position: absolute;
+  z-index: 3;
+  top: calc(var(--u) * 8);
+  left: calc(var(--u) * 8);
+  right: calc(var(--u) * 8);
+  height: max(4px, calc(var(--u) * 6));
+  border-radius: 16px;
+  overflow: hidden;
+  background: rgba(0, 0, 0, 0.07);
+  transition: opacity 0.35s ease, background-color 0.35s ease;
+}
+.deck[data-theme='dark'] .deck__progress {
+  background: rgba(255, 255, 255, 0.2);
+}
+.deck.is-first .deck__progress {
+  opacity: 0;
+}
+.deck__progress span {
+  display: block;
+  height: 100%;
+  width: 0;
+  border-radius: 16px;
+  background: var(--accent);
+  transition: width 0.5s var(--ease-liquid);
+}
+
+/* ---------- Arrows ---------- */
+.deck__nav {
+  position: absolute;
+  z-index: 3;
+  left: 50%;
+  bottom: calc(var(--u) * 24);
+  transform: translateX(-50%);
+  display: flex;
+  gap: max(6px, calc(var(--u) * 8));
+  color: #000;
+  transition: color 0.35s ease;
+}
+.deck[data-theme='dark'] .deck__nav {
+  color: #fff;
+}
+.deck__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: calc(var(--u) * 10);
+  min-width: max(44px, calc(var(--u) * 56));
+  height: max(32px, calc(var(--u) * 40));
+  padding: 0 max(10px, calc(var(--u) * 16));
+  border: 2px solid currentColor;
+  border-radius: max(6px, calc(var(--u) * 8));
+  color: inherit;
+  font-weight: 350;
+  font-size: max(14px, calc(var(--u) * 18));
+  line-height: 1;
+  white-space: nowrap;
+  opacity: 0.8;
+  transition:
+    opacity 0.25s ease,
+    transform 0.4s var(--ease-spring),
+    background-color 0.25s ease;
+}
+.deck__btn svg {
+  width: max(16px, calc(var(--u) * 20));
+  height: auto;
+  flex: none;
+}
+.deck__btn:hover:not(:disabled) {
+  opacity: 1;
+  transform: translateY(-1px);
+}
+.deck__btn:active:not(:disabled) {
+  transform: scale(0.96);
+}
+.deck__btn:disabled {
+  opacity: 0.2;
+  cursor: default;
+}
+
+/* =========================================================
+   Layouts
+   ========================================================= */
+
+/* ---- Title ---- */
+.slide--title .slide__inner {
+  gap: calc(var(--u) * 40);
+}
+.slide__pill {
+  padding: calc(var(--u) * 4) calc(var(--u) * 16);
+  border: 2px solid currentColor;
+  border-radius: 1000px;
+  font-weight: 700;
+  font-size: max(11px, calc(var(--u) * 12));
+  line-height: calc(var(--u) * 20);
+}
+.slide__title {
+  font-family: var(--f-title);
+  font-weight: 400;
+  font-size: calc(var(--u) * 96);
+  line-height: 1;
+  letter-spacing: -0.01em;
+}
+.slide__intro {
+  font-weight: 350;
+  font-size: calc(var(--u) * 20);
+  line-height: calc(var(--u) * 34);
+  color: #1e1e1e;
+}
+.slide__details {
+  display: flex;
+  justify-content: center;
+  gap: calc(var(--u) * 80);
+  margin: 0;
+  text-align: left;
+}
+.slide__details dt {
+  font-weight: 700;
+  font-size: calc(var(--u) * 14);
+  line-height: calc(var(--u) * 24);
+  text-transform: uppercase;
+}
+.slide__details dd {
+  margin: 0;
+  font-weight: 500;
+  font-size: calc(var(--u) * 16);
+  line-height: calc(var(--u) * 24);
+}
+
+/* ---- Statement ---- */
+.slide__eyebrow {
+  margin-bottom: calc(var(--u) * 16);
+  font-weight: 700;
+  font-size: calc(var(--u) * 18);
+  line-height: calc(var(--u) * 20);
+  color: var(--accent);
+}
+.slide__text {
+  font-weight: 350;
+  font-size: calc(var(--u) * 40);
+  line-height: calc(var(--u) * 48);
+}
+.slide__text + .slide__text {
+  margin-top: calc(var(--u) * 48);
+}
+.accent {
+  color: var(--accent);
+}
+
+/* ---- Cards ---- */
+.cards {
+  display: flex;
+  gap: calc(var(--u) * 40);
+}
+.card-item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: calc(var(--u) * 320);
+  height: calc(var(--u) * 420);
+  padding: calc(var(--u) * 40);
+  background: #f9faee;
+  border-radius: calc(var(--u) * 64);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+.card-item__title {
+  font-weight: 500;
+  font-size: calc(var(--u) * 26);
+  line-height: calc(var(--u) * 30);
+}
+.highlight {
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-thickness: from-font;
+  text-underline-position: from-font;
+}
+.slide--cards-features .card-item {
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: calc(var(--u) * 40);
+  padding: calc(var(--u) * 64) calc(var(--u) * 16) calc(var(--u) * 16);
+}
+.card-item__features {
+  width: 100%;
+  padding: calc(var(--u) * 12);
+  border-radius: calc(var(--u) * 24);
+  background: rgba(0, 0, 0, 0.04);
+  text-align: left;
+  font-weight: 500;
+  font-size: calc(var(--u) * 20);
+  line-height: calc(var(--u) * 30);
+}
+.card-item__features > p {
+  font-size: calc(var(--u) * 14);
+  color: var(--accent);
+}
+
+/* ---- Logo ---- */
+.slide--logo .slide__inner {
+  gap: calc(var(--u) * 40);
+}
+.slide__logo--wordmark {
+  width: calc(var(--u) * 632);
+}
+.slide__logo--mark {
+  width: calc(var(--u) * 296);
+}
+.slide__caption {
+  font-weight: 350;
+  font-size: calc(var(--u) * 20);
+  line-height: calc(var(--u) * 30);
+  color: #f9faee;
+}
+
+/* ---- Equation (positions are Figma coordinates inside the 1180×629 content box) ---- */
+.equation {
+  position: absolute;
+  inset: 0;
+  font-weight: 350;
+  color: #616161;
+}
+.equation__item {
+  position: absolute;
+  margin: 0;
+  top: calc(var(--u) * 234.5);
+}
+.equation__item img {
+  width: 100%;
+  height: auto;
+}
+.equation__item > figcaption {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  font-size: calc(var(--u) * 18);
+  line-height: calc(var(--u) * 26);
+}
+.equation__item--ink {
+  left: calc(var(--u) * 180.5);
+  width: calc(var(--u) * 112);
+}
+.equation__item--ink > figcaption {
+  top: calc(var(--u) * 198.5);
+  line-height: calc(var(--u) * 30);
+}
+.equation__item--t {
+  left: calc(var(--u) * 440.5);
+  width: calc(var(--u) * 160);
+}
+.equation__item--t > figcaption {
+  top: calc(var(--u) * 200.5);
+}
+.equation__item--mark {
+  left: calc(var(--u) * 762.5);
+  width: calc(var(--u) * 237);
+}
+.equation__item--mark > figcaption {
+  inset: 0;
+  transform: none;
+}
+.equation__op {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: calc(var(--u) * 100);
+  line-height: calc(var(--u) * 30);
+}
+.equation__op:nth-of-type(1) {
+  left: calc(var(--u) * 332.5);
+  width: calc(var(--u) * 68);
+}
+.equation__op:nth-of-type(2) {
+  left: calc(var(--u) * 640.5);
+  width: calc(var(--u) * 82);
+}
+.equation__labels {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.equation__labels li {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: calc(var(--u) * 10);
+  font-size: calc(var(--u) * 20);
+  line-height: calc(var(--u) * 30);
+  color: #f3df26;
+  white-space: nowrap;
+}
+.equation__labels li:nth-child(1) {
+  left: calc(var(--u) * -25.5);
+  top: calc(var(--u) * -59.5);
+}
+.equation__labels li:nth-child(2) {
+  left: calc(var(--u) * 159.5);
+  top: calc(var(--u) * -59.5);
+}
+.equation__labels li:nth-child(3) {
+  left: calc(var(--u) * 30.5);
+  top: calc(var(--u) * 180.5);
+}
+.equation__labels span {
+  display: grid;
+  place-items: center;
+  width: calc(var(--u) * 40);
+  height: calc(var(--u) * 40);
+  border: 1px solid #fff;
+  border-radius: 50%;
+  font-weight: 500;
+  font-size: calc(var(--u) * 16);
+  color: #fff;
+}
+
+/* ---- Visual identity ---- */
+.slide--identity .slide__inner {
+  align-items: stretch;
+  justify-content: flex-start;
+  text-align: left;
+}
+.identity {
+  display: flex;
+  gap: calc(var(--u) * 40);
+}
+.identity__left {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--u) * 40);
+  width: calc(var(--u) * 616);
+}
+.identity__right {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--u) * 40);
+  width: calc(var(--u) * 524);
+}
+.identity__group {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--u) * 24);
+}
+.identity__label {
+  font-weight: 350;
+  font-size: max(10px, calc(var(--u) * 12));
+  line-height: 1;
+  color: #616161;
+}
+.identity__gradients {
+  display: grid;
+  grid-template-columns: repeat(2, calc(var(--u) * 300));
+  gap: calc(var(--u) * 16);
+}
+.identity__gradients img {
+  width: 100%;
+  aspect-ratio: 300 / 169;
+  object-fit: cover;
+}
+.identity__headline {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--u) * 16);
+  font-weight: 350;
+  font-size: calc(var(--u) * 40);
+  line-height: 1;
+  color: #d9d9d9;
+}
+.identity__headline img {
+  width: calc(var(--u) * 35.55);
+}
+.identity__type {
+  font-size: calc(var(--u) * 40);
+  line-height: 1;
+  color: #fff;
+}
+.identity__type + .identity__type {
+  margin-top: calc(var(--u) * -16); /* 8px gap in Figma, inside a 24px-gap group */
+}
+.identity__type--vogue {
+  font-family: var(--f-vogue);
+}
+.identity__type--satoshi {
+  font-family: var(--f-satoshi);
+  font-weight: 400;
+}
+.swatches {
+  display: flex;
+  gap: calc(var(--u) * 16);
+}
+.swatches__col {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--u) * 8);
+}
+.swatch {
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  width: calc(var(--u) * 200);
+  height: calc(var(--u) * 103);
+  padding: calc(var(--u) * 24);
+  border-radius: 1000px;
+  background: var(--c);
+  color: var(--t);
+  text-align: right;
+  font-weight: 500;
+  font-size: max(8px, calc(var(--u) * 10));
+  line-height: 1.2;
+}
+.swatches__col--tall .swatch {
+  height: calc(var(--u) * 140);
+}
+.swatch--outline {
+  border: 1px solid #616161;
+}
+
+/* ---- CTA ---- */
+.slide__cta {
+  padding: calc(var(--u) * 8) calc(var(--u) * 24);
+  border: 1px solid currentColor;
+  border-radius: calc(var(--u) * 8);
+  font-weight: 350;
+  font-size: calc(var(--u) * 40);
+  line-height: calc(var(--u) * 48);
+  text-decoration: underline;
+  text-decoration-thickness: from-font;
+  text-underline-position: from-font;
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease,
+    transform 0.5s var(--ease-spring);
+}
+.slide__cta:hover {
+  background: #000;
+  color: #f9faee;
+  transform: translateY(-2px);
+}
+
+/* ---- Closing ---- */
+.slide__closing {
+  font-family: var(--f-vogue);
+  font-size: calc(var(--u) * 160);
+  line-height: 1;
+}
+
+/* =========================================================
+   Mobile
+   ========================================================= */
+@media (max-width: 767px) {
+  .d-only {
+    display: none;
+  }
+
+  .deck {
+    --u: calc(100cqw / 1260);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: 100%;
+    aspect-ratio: auto;
+    border-radius: 0;
+    overflow: visible;
+  }
+  .deck__slides {
+    position: relative;
+    height: max(440px, calc(100svh - 280px));
+    border-radius: 16px;
+    overflow: hidden;
+  }
+  .slide__inner {
+    inset: 32px 24px;
+  }
+  .glow {
+    transform: scale(1.8);
+  }
+
+  .deck__progress {
+    top: 8px;
+    left: 8px;
+    right: 8px;
+    height: 6px;
+  }
+  .deck__nav,
+  .deck[data-theme='dark'] .deck__nav {
+    position: static;
+    transform: none;
+    color: #000;
+  }
+  .deck__btn {
+    flex: 1;
+    gap: 10px;
+    height: 40px;
+    font-size: 16px;
+  }
+  .deck__btn svg {
+    width: 20px;
+  }
+
+  /* Title */
+  .slide[data-theme='title'] {
+    background: linear-gradient(140deg, #f9faee 16.949%, var(--page-bg) 83.871%);
+  }
+  .slide--title .slide__inner {
+    gap: 24px;
+  }
+  .slide__pill {
+    padding: 4px 16px;
+    font-size: 12px;
+    line-height: 20px;
+  }
+  .slide__title {
+    font-size: 40px;
+    line-height: 48px;
+  }
+  .slide__intro {
+    display: none;
+  }
+  .slide__details {
+    flex-direction: column;
+    gap: 16px;
+    text-align: center;
+  }
+  .slide__details dt,
+  .slide__details dd {
+    font-size: 14px;
+    line-height: 20px;
+  }
+
+  /* Statement */
+  .slide__eyebrow {
+    margin-bottom: 12px;
+    font-size: 14px;
+    line-height: 20px;
+  }
+  .slide__text {
+    font-size: 24px;
+    line-height: 32px;
+  }
+  .slide__text + .slide__text {
+    margin-top: 32px;
+  }
+
+  /* Cards: stacked */
+  .cards {
+    flex-direction: column;
+    gap: 12px;
+    width: 100%;
+  }
+  .card-item {
+    width: 100%;
+    height: auto;
+    padding: 24px 20px;
+    border-radius: 28px;
+  }
+  .card-item__title {
+    font-size: 18px;
+    line-height: 24px;
+  }
+  .slide--cards-features .card-item {
+    gap: 12px;
+    padding: 16px;
+    border-radius: 24px;
+  }
+  .slide--cards-features .card-item__title {
+    font-size: 16px;
+    line-height: 22px;
+  }
+  .card-item__features {
+    padding: 8px 12px;
+    border-radius: 14px;
+    font-size: 14px;
+    line-height: 20px;
+  }
+  .card-item__features > p {
+    font-size: 11px;
+    line-height: 16px;
+  }
+
+  /* Logo */
+  .slide--logo .slide__inner {
+    gap: 24px;
+  }
+  .slide__logo--wordmark {
+    width: 82%;
+  }
+  .slide__logo--mark {
+    width: 52%;
+  }
+  .slide__caption {
+    font-size: 15px;
+    line-height: 22px;
+  }
+
+  /* Equation: ink + T on one row, "=" and the mark below, labels as a list */
+  .equation {
+    position: static;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 8px 20px;
+    font-size: 12px;
+  }
+  .equation__item,
+  .equation__op {
+    position: static;
+  }
+  .equation__item > figcaption {
+    position: static;
+    transform: none;
+    margin-top: 8px;
+    font-size: 12px;
+    line-height: 16px;
+    text-align: center;
+  }
+  .equation__item--ink {
+    width: 56px;
+  }
+  .equation__item--t {
+    width: 80px;
+  }
+  .equation__op {
+    height: 80px;
+    font-size: 44px;
+    line-height: 1;
+  }
+  .equation__op:nth-of-type(1) {
+    width: auto;
+  }
+  .equation__op:nth-of-type(2) {
+    flex-basis: 100%;
+    width: auto;
+    height: 40px;
+  }
+  .equation__item--mark {
+    width: 140px;
+  }
+  .equation__item--mark > figcaption {
+    margin-top: 20px;
+  }
+  .equation__labels {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    margin-left: -6px;
+  }
+  .equation__labels li {
+    position: static;
+    gap: 8px;
+    font-size: 15px;
+    line-height: 20px;
+  }
+  .equation__labels span {
+    width: 28px;
+    height: 28px;
+    font-size: 12px;
+  }
+
+  /* Identity: one column; scrolls inside the slide on short phones */
+  .slide--identity .slide__inner {
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  .slide--identity .slide__inner {
+    inset: 28px 24px 20px;
+  }
+  .identity {
+    flex-direction: column;
+    gap: 16px;
+  }
+  .identity__left,
+  .identity__right {
+    width: 100%;
+    gap: 16px;
+  }
+  .identity__group {
+    gap: 8px;
+  }
+  .identity__label {
+    font-size: 10px;
+  }
+  .identity__gradients {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 6px;
+  }
+  .identity__headline {
+    gap: 10px;
+    font-size: 20px;
+  }
+  .identity__headline img {
+    width: 24px;
+  }
+  .identity__type {
+    font-size: 24px;
+  }
+  .identity__type + .identity__type {
+    margin-top: -4px;
+  }
+  .swatches {
+    gap: 8px;
+  }
+  .swatches__col {
+    flex: 1;
+    gap: 5px;
+  }
+  .swatch,
+  .swatches__col--tall .swatch {
+    width: 100%;
+    height: 34px;
+    padding: 4px 14px;
+    font-size: 8px;
+  }
+
+  /* CTA + closing */
+  .slide__cta {
+    padding: 8px 18px;
+    border-radius: 8px;
+    font-size: 24px;
+    line-height: 32px;
+  }
+  .slide__closing {
+    font-size: 72px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .slide,
+  [data-step],
+  .deck__progress span {
+    transition: none !important;
+    transform: none !important;
+  }
+}

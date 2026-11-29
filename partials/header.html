@@ -1,0 +1,40 @@
+<header class="site-header" data-header>
+  <div class="site-header__panel">
+  <div class="site-header__bar">
+    <a class="site-header__hello" href="{{home}}" aria-label="Joel Kennedy, home">
+      <img class="site-header__avatar" src="/images/avatar.webp" alt="" width="46" height="59" />
+      <span class="site-header__greeting"><em class="serif">Hi,</em> I’m Joel</span>
+    </a>
+
+    <nav class="site-nav" aria-label="Primary">
+      <a class="nav-btn" href="{{root}}#about">
+        <span class="nav-btn__goo" aria-hidden="true"><span class="nav-btn__fill"></span><span class="nav-btn__drop"></span></span>
+        <span class="nav-btn__label">About</span>
+        <span class="nav-btn__arrow" aria-hidden="true"><span>↓</span></span>
+      </a>
+      <a class="nav-btn" href="https://www.linkedin.com/in/joel-kennedy-25334615/" target="_blank" rel="noopener noreferrer">
+        <span class="nav-btn__goo" aria-hidden="true"><span class="nav-btn__fill"></span><span class="nav-btn__drop"></span></span>
+        <span class="nav-btn__label">LinkedIn</span>
+        <span class="nav-btn__arrow" aria-hidden="true"><span>↗</span></span>
+      </a>
+      <a class="nav-btn" href="https://drive.google.com/file/d/19oC2WDU41yEM5U28jK7MfRxwh8qb6-EK/view?usp=sharing" target="_blank" rel="noopener noreferrer">
+        <span class="nav-btn__goo" aria-hidden="true"><span class="nav-btn__fill"></span><span class="nav-btn__drop"></span></span>
+        <span class="nav-btn__label">CV</span>
+        <span class="nav-btn__arrow" aria-hidden="true"><span>↗</span></span>
+      </a>
+    </nav>
+
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu" data-menu-toggle>
+      <span class="menu-toggle__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+    </button>
+  </div>
+
+  <div class="mobile-menu" id="mobile-menu" data-menu>
+    <div class="mobile-menu__inner">
+      <a href="{{root}}#about">About</a>
+      <a href="https://www.linkedin.com/in/joel-kennedy-25334615/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      <a href="https://drive.google.com/file/d/19oC2WDU41yEM5U28jK7MfRxwh8qb6-EK/view?usp=sharing" target="_blank" rel="noopener noreferrer">CV</a>
+    </div>
+  </div>
+  </div>
+</header>
