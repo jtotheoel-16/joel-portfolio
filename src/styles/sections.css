@@ -125,8 +125,8 @@
 
 @media (min-width: 768px) {
   .site-header {
-    top: -16px; /* panel sticks 12px from the viewport top */
-    padding-top: 28px;
+    top: -12px; /* panel sticks 12px from the viewport top */
+    padding-top: 24px;
   }
   .site-header__panel {
     border-radius: 80px;
