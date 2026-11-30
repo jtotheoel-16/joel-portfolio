@@ -122,8 +122,13 @@
   transition-delay: calc(var(--intro, 0ms) + var(--swap, 0ms) + 110ms + var(--i, 0) * 70ms);
 }
 
-/* Neighbouring slides with the same background: no cross-fade or drift. The background stays still,
-   the outgoing text fades out on a transparent copy of the old slide, then the new text fades up. */
+/* Content always builds in after its background is in place:
+   - different backgrounds: wait for the slide's cross-fade (~350ms) before the text starts
+   - same background: no cross-fade or drift; the outgoing text fades out on a transparent copy of
+     the old slide, then the new text fades up. */
+.deck {
+  --swap: 280ms;
+}
 .deck.same-bg {
   --swap: 140ms;
 }
