@@ -566,6 +566,37 @@ html.anim .deck__progress {
 .identity__headline img {
   width: calc(var(--u) * 35.55);
 }
+/* Verified badge: pops in, holds, pops out, on a loop (recreated from the 2.7s GIF in Figma with one
+   still image and a CSS scale, so it stays a few KB and sharp). Plays only while its slide is showing. */
+.identity__badge img {
+  width: calc(var(--u) * 80);
+  transform: scale(0);
+}
+.slide.is-active .identity__badge img {
+  animation: badge-pop 2.7s linear 0.5s infinite;
+}
+@keyframes badge-pop {
+  0% { transform: scale(0); }
+  2.2% { transform: scale(0.01); }
+  13% { transform: scale(0.2); }
+  15.5% { transform: scale(0.33); }
+  18.9% { transform: scale(0.75); }
+  24% { transform: scale(0.94); }
+  31%, 69% { transform: scale(1); }
+  76% { transform: scale(0.94); }
+  81% { transform: scale(0.75); }
+  84.4% { transform: scale(0.33); }
+  87% { transform: scale(0.2); }
+  97.8% { transform: scale(0.01); }
+  100% { transform: scale(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .identity__badge img,
+  .slide.is-active .identity__badge img {
+    animation: none;
+    transform: none;
+  }
+}
 .identity__type {
   font-size: calc(var(--u) * 40);
   line-height: 1;
@@ -886,6 +917,18 @@ html.anim .deck__progress {
   .identity__right {
     width: 100%;
     gap: 16px;
+  }
+  /* Badge sits at the end of the headline row to save height. */
+  .identity__left {
+    position: relative;
+  }
+  .identity__badge {
+    position: absolute;
+    top: -6px;
+    right: 0;
+  }
+  .identity__badge img {
+    width: 36px;
   }
   .identity__group {
     gap: 8px;
