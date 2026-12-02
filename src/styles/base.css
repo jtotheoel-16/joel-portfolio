@@ -79,6 +79,12 @@ em.serif,
   border-radius: 8px;
 }
 
+/* Sections focused by script (anchor scrolling) keep focus for screen readers but show no outline. */
+[tabindex='-1']:focus,
+[tabindex='-1']:focus-visible {
+  outline: none;
+}
+
 .sr-only {
   position: absolute;
   width: 1px;

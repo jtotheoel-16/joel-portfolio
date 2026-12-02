@@ -40,7 +40,8 @@ export function scrollToTarget(selector: string): void {
     window.scrollTo({ top, behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
   }
   target.setAttribute('tabindex', '-1');
-  target.focus({ preventScroll: true });
+  // focusVisible: false — screen readers follow the jump, but no outline is drawn (CSS covers older browsers).
+  target.focus({ preventScroll: true, focusVisible: false } as FocusOptions);
 }
 
 /**
