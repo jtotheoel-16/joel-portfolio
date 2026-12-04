@@ -116,6 +116,14 @@
     opacity 0.45s ease,
     transform 0.6s var(--ease-liquid);
 }
+/* Navigating: content travels sideways with the slide, never up/down. (On page load the active
+   slide is neither before nor after, so its content still fades up like the home page.) */
+.slide.is-after [data-step] {
+  transform: translateX(16px);
+}
+.slide.is-before [data-step] {
+  transform: translateX(-16px);
+}
 .deck.is-ready .slide.is-active [data-step] {
   opacity: 1;
   transform: none;
