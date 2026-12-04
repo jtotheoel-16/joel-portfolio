@@ -692,7 +692,7 @@ html.anim .deck__progress {
   }
   .deck__slides {
     position: relative;
-    height: max(440px, calc(100svh - 290px)); /* leaves room for progress bar + arrows + footer */
+    height: max(440px, calc(100svh - 181px)); /* arrows sit just above the bottom of the screen; the footer can fall below the fold */
     border-radius: 16px;
     overflow: hidden;
   }
