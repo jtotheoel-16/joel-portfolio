@@ -9,19 +9,18 @@ const EASE = 'expo.out';
 const LIQUID = 'elastic.out(1, 0.9)';
 const FADE = 'power2.out';
 
-type LiquidFrom = { x?: number; y?: number; scaleX?: number; scaleY?: number; origin?: string; blur?: number };
+type LiquidFrom = { x?: number; y?: number; scaleX?: number; scaleY?: number; origin?: string };
 
 /**
- * "Droplet" build-in: the element arrives stretched and slightly out of focus, then springs back to
- * its shape and sharpens. Shape and position use the spring; opacity and blur ease out quickly so
- * the content is readable early.
+ * "Droplet" build-in: the element arrives slightly stretched, then springs back to its shape.
+ * Shape and position use the spring; opacity eases in quickly so the content is readable early.
  */
 function liquidIn(
   targets: HTMLElement | HTMLElement[],
   from: LiquidFrom,
   opts: { duration?: number; stagger?: number; delay?: number; scrollTrigger?: ScrollTrigger.Vars } = {},
 ): gsap.core.Timeline {
-  const { x = 0, y = 0, scaleX = 1, scaleY = 1, origin = '50% 0%', blur = 8 } = from;
+  const { x = 0, y = 0, scaleX = 1, scaleY = 1, origin = '50% 0%' } = from;
   const { duration = 1.6, stagger = 0, delay = 0, scrollTrigger } = opts;
   const tl = gsap.timeline({ scrollTrigger, delay });
   tl.fromTo(
@@ -31,8 +30,8 @@ function liquidIn(
     0,
   ).fromTo(
     targets,
-    { opacity: 0, filter: `blur(${blur}px)` },
-    { opacity: 1, filter: 'blur(0px)', duration: duration * 0.55, ease: FADE, stagger, clearProps: 'filter' },
+    { opacity: 0 },
+    { opacity: 1, duration: duration * 0.55, ease: FADE, stagger },
     0,
   );
   return tl;
@@ -40,7 +39,7 @@ function liquidIn(
 
 /**
  * Scroll build-ins.
- *  [data-reveal]          liquid rise: arrives stretched and soft, springs into shape
+ *  [data-reveal]          liquid rise: arrives slightly stretched, springs into shape
  *  [data-reveal="card"]   opens from a soft rounded blob into the card while the image settles
  *  [data-reveal="scale"]  grows in from a slightly smaller, rounder shape (hero, on load)
  *  [data-reveal-stagger]  reveals its children one after another (Creative Bites flow in sideways)
@@ -84,9 +83,9 @@ export function initReveals(): void {
     const scrollTrigger = { trigger: group, start: 'top 88%', once: true };
     if (group.hasAttribute('data-bites')) {
       // Tiles flow in from the right, stretched sideways, and spring into place one after another.
-      liquidIn(children, { x: 110, scaleX: 1.12, origin: '0% 50%', blur: 10 }, { duration: 1.7, stagger: 0.09, scrollTrigger });
+      liquidIn(children, { x: 110, scaleX: 1.12, origin: '0% 50%' }, { duration: 1.7, stagger: 0.09, scrollTrigger });
     } else {
-      liquidIn(children, { y: 36, scaleY: 1.1, blur: 6 }, { duration: 1.5, stagger: 0.1, scrollTrigger });
+      liquidIn(children, { y: 36, scaleY: 1.1 }, { duration: 1.5, stagger: 0.1, scrollTrigger });
     }
   });
 
