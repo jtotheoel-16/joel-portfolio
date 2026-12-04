@@ -172,8 +172,8 @@
   height: 48px;
   isolation: isolate;
   border-radius: 40px;
-  /* hover-out: the drop glides back into the pill first */
-  transition: --arrow-w 0.6s cubic-bezier(0.65, 0, 0.35, 1);
+  /* hover-out: the drop snaps back into the pill with the same fast-start ease as the hover-in */
+  transition: --arrow-w 0.38s var(--ease-liquid);
 }
 
 .nav-btn__label {
@@ -188,7 +188,7 @@
   color: var(--c-ink);
   white-space: nowrap;
   /* hover-out: turn black only once the fill has started fading */
-  transition: color 0.4s var(--ease-liquid) 0.35s;
+  transition: color 0.25s var(--ease-liquid) 0.1s;
 }
 
 .nav-btn__arrow {
@@ -208,8 +208,8 @@
   opacity: 0;
   transform: translate(-6px, 6px) scale(0.6);
   transition:
-    opacity 0.15s linear,
-    transform 0.3s var(--ease-liquid);
+    opacity 0.1s linear,
+    transform 0.25s var(--ease-liquid);
 }
 
 /* The black shapes live in one filtered layer so they merge like liquid as the drop pulls away.
@@ -222,7 +222,7 @@
   pointer-events: none;
   opacity: 0;
   /* hover-out: fade once the drop has mostly merged back */
-  transition: opacity 0.4s var(--ease-liquid) 0.35s;
+  transition: opacity 0.28s var(--ease-liquid) 0.12s;
 }
 .nav-btn__fill,
 .nav-btn__drop {
@@ -236,7 +236,7 @@
   left: 12px;
   width: calc(100% - 24px - var(--arrow-w));
   transform: scale(0.92);
-  transition: transform 0.5s var(--ease-liquid) 0.3s;
+  transition: transform 0.35s var(--ease-liquid) 0.1s;
 }
 .nav-btn__drop {
   right: 12px;
