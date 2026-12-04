@@ -4,7 +4,9 @@
  * Markup contract (see work/tattle/index.html):
  *   [data-deck]                  the deck
  *     [data-slide]               one per slide, in order; optional data-theme="dark|light|title"
- *       [data-step]              elements that fade up, in order, when their slide appears
+ *       [data-step]              elements that build in, in order, when their slide appears
+ *       [data-build="row"]       on a container whose [data-step] children sit side by side: they slide in
+ *                                horizontally in the direction of travel (desktop) instead of fading up
  *     [data-deck-progress]       progress fill
  *     [data-deck-prev|next]      arrow buttons
  *     [data-deck-next-study]     link shown in place of "next" on the last slide
@@ -37,7 +39,11 @@ export function initDeck(root: HTMLElement): void {
   // Number each slide's build-in steps so CSS can stagger them (transition-delay uses --i).
   slides.forEach((slide, n) => {
     slide.setAttribute('aria-label', `${n + 1} of ${slides.length}`);
-    slide.querySelectorAll<HTMLElement>('[data-step]').forEach((el, i) => el.style.setProperty('--i', String(i)));
+    const steps = slide.querySelectorAll<HTMLElement>('[data-step]');
+    steps.forEach((el, i) => {
+      el.style.setProperty('--i', String(i));
+      el.style.setProperty('--ri', String(steps.length - 1 - i)); // reverse order, for rows built in going back
+    });
   });
 
   const fromHash = (): number => {
@@ -50,6 +56,7 @@ export function initDeck(root: HTMLElement): void {
     if (i === index) return;
     const from = index;
     index = i;
+    root.dataset.dir = i > from ? 'forward' : 'back';
 
     // Same background → keep it still: the old slide stays on top (transparent) while its text fades out.
     const sameBg = from >= 0 && bgKey(slides[from]) === bgKey(slides[i]);
