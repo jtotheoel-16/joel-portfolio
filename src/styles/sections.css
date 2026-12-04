@@ -419,9 +419,10 @@
 .case:hover .case__media img {
   transform: scale(1.045);
 }
+/* Hand cursor over case images; the title pill (cursor.ts) trails underneath it. */
 html.has-cursor .case,
 html.has-cursor .case * {
-  cursor: none;
+  cursor: pointer;
 }
 
 @media (min-width: 768px) {
