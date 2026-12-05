@@ -7,7 +7,7 @@
  */
 const MIN_MS = 2440; // two full cycles of the three faces (1.26s each), exiting on the last face
 const MAX_MS = 5000; // never hold the page longer than this
-const MORPH_MS = 750; // star → page frame
+const MORPH_MS = 560; // star → page frame
 const FADE_MS = 350; // overlay fades to reveal the page's content
 
 const pageReady = (): Promise<unknown> =>
@@ -25,6 +25,26 @@ function skip(el: HTMLElement | null): void {
 }
 
 const MORPH_POINTS = 240;
+
+const CYCLE_MS = 1260; // one loop of the three faces (loader.css)
+// Within a loop, the last face is fully on screen from ~0.95s to ~1.21s; exit in that window.
+const LAST_FACE_FROM = 960;
+const LAST_FACE_TO = 1180;
+
+/**
+ * Wait (at most one loop) until the last face is fully showing, so the exit never cuts a face swap
+ * in half. The loop's position comes from the faces' own CSS animation clock.
+ */
+function untilLastFaceShowing(el: HTMLElement): Promise<void> {
+  const face = el.querySelector<HTMLElement>('.loader__face');
+  const anim = face?.getAnimations?.()[0];
+  const now = typeof anim?.currentTime === 'number' ? anim.currentTime : null;
+  if (now === null) return Promise.resolve();
+  const pos = ((now % CYCLE_MS) + CYCLE_MS) % CYCLE_MS;
+  if (pos >= LAST_FACE_FROM && pos <= LAST_FACE_TO) return Promise.resolve();
+  const target = LAST_FACE_FROM + 60; // a beat into the window
+  return wait(((target - pos) + CYCLE_MS) % CYCLE_MS).then(() => undefined);
+}
 
 /** Sample `n` evenly spaced points along an SVG path, mapped through `map` into screen space. */
 function sample(path: SVGPathElement, n: number, map: (x: number, y: number) => [number, number]): [number, number][] {
@@ -54,12 +74,21 @@ function roundedRect(x: number, y: number, w: number, h: number, r: number): str
   ].join(' ');
 }
 
-const easeInOut = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+/** Ease out with a small overshoot, so each part of the outline sloshes past and settles. */
+const easeOutBack = (x: number) => {
+  const c1 = 1.25;
+  const c3 = c1 + 1;
+  return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2);
+};
+const clamp01 = (x: number) => (x < 0 ? 0 : x > 1 ? 1 : x);
+// Parts of the outline set off at slightly different moments (a gentle wave around the shape).
+const WAVE_SPREAD = 0.18;
 
 /**
  * Morph the (turning) star into the page's white card: both outlines are sampled to the same number of
- * points, the card's points are rotated to line up with the star's, and the shape is blended from one to
- * the other. When it lands it IS the card, so the overlay simply steps aside and the page builds in.
+ * points, the card's points are rotated to line up with the star's, and the shape flows from one to the
+ * other: parts of the outline set off in a gentle wave and each overshoots a touch before settling, so it
+ * reads as liquid. When it lands it IS the card, so the overlay simply steps aside and the page builds in.
  */
 function exit(el: HTMLElement): Promise<void> {
   const star = el.querySelector<SVGPathElement>('[data-loader-star]');
@@ -91,9 +120,11 @@ function exit(el: HTMLElement): Promise<void> {
     return [cx + dx * cos - dy * sin, cy + dx * sin + dy * cos];
   });
 
-  // Where the card is: its outline in screen space.
-  const rect = card.getBoundingClientRect();
+  // Where the card is: its outline in screen space. The card runs the full page height, so morph into
+  // just its visible part (bottom tucked below the screen edge) — the whole outline flows into view.
+  const full = card.getBoundingClientRect();
   const radius = parseFloat(getComputedStyle(card).borderTopLeftRadius) || 0;
+  const rect = { left: full.left, top: full.top, width: full.width, height: Math.min(full.bottom, innerHeight + radius + 8) - full.top };
   const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
   svg.setAttribute('class', 'loader__morph');
   svg.setAttribute('viewBox', `0 0 ${innerWidth} ${innerHeight}`);
@@ -123,11 +154,14 @@ function exit(el: HTMLElement): Promise<void> {
   }
   to = to.slice(best).concat(to.slice(0, best));
 
-  const draw = (t: number) => {
+  // Per-point head start: a smooth wave (three lobes) around the outline, so it flows like liquid.
+  const delay = from.map((_, i) => WAVE_SPREAD * (0.5 + 0.5 * Math.sin((i / MORPH_POINTS) * Math.PI * 6)));
+  const draw = (p: number) => {
     let d = '';
     for (let i = 0; i < MORPH_POINTS; i++) {
-      const x = from[i][0] + (to[i][0] - from[i][0]) * t;
-      const y = from[i][1] + (to[i][1] - from[i][1]) * t;
+      const e = p <= 0 ? 0 : easeOutBack(clamp01((p - delay[i]) / (1 - WAVE_SPREAD)));
+      const x = from[i][0] + (to[i][0] - from[i][0]) * e;
+      const y = from[i][1] + (to[i][1] - from[i][1]) * e;
       d += `${i ? 'L' : 'M'}${x.toFixed(1)},${y.toFixed(1)}`;
     }
     morph.setAttribute('d', `${d}Z`);
@@ -139,7 +173,7 @@ function exit(el: HTMLElement): Promise<void> {
     const t0 = performance.now();
     const tick = (now: number) => {
       const p = Math.min(1, (now - t0) / MORPH_MS);
-      draw(easeInOut(p));
+      draw(p);
       if (p < 1) requestAnimationFrame(tick);
       else {
         // The shape now matches the card exactly; draw the real outline and hand over to the page.
@@ -166,7 +200,9 @@ export const loaderDone: Promise<void> = (() => {
     /* storage unavailable: the loader just shows again next page */
   }
   const elapsed = performance.now();
-  return Promise.race([Promise.all([pageReady(), wait(MIN_MS - elapsed)]), wait(MAX_MS - elapsed)]).then(() => exit(el));
+  return Promise.race([Promise.all([pageReady(), wait(MIN_MS - elapsed)]), wait(MAX_MS - elapsed)])
+    .then(() => untilLastFaceShowing(el))
+    .then(() => exit(el));
 })();
 
 // Restored from the back/forward cache: the page is already built, so skip the loader.
