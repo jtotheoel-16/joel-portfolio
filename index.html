@@ -16,7 +16,11 @@
     <script>
       // Hide build-in elements before first paint only when we will animate them in.
       if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        document.documentElement.classList.add('anim', 'is-loading');
+        document.documentElement.classList.add('anim');
+        // Page loader: only on the first page of a visit (per browser tab).
+        var seen = false;
+        try { seen = sessionStorage.getItem('jk-loader-seen') === '1'; } catch (e) {}
+        document.documentElement.classList.add(seen ? 'no-loader' : 'is-loading');
       }
     </script>
     <link rel="preload" href="/images/loader/think.webp" as="image" type="image/webp" />
