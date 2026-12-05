@@ -22,7 +22,7 @@ export function initHeaderIntro(): void {
       { opacity: 1, scale: 1, rotate: 0, y: 0, duration: 0.8, ease: 'elastic.out(1, 0.6)', clearProps: 'transform,transformOrigin' },
     )
     .fromTo(hi, { clipPath: HIDDEN }, { clipPath: SHOWN, duration: 0.28, ease: 'power1.inOut' }, 0.3)
-    .fromTo(name, { clipPath: HIDDEN }, { clipPath: SHOWN, duration: 0.45, ease: 'power1.inOut' }, '>-0.02')
+    .fromTo(name, { clipPath: HIDDEN }, { clipPath: SHOWN, duration: 0.45, ease: 'power1.inOut' }, '>0.18') // a short beat after "Hi,"
     // Leave an inline 'none' so the pre-paint hidden state in base.css can't re-apply.
     .set([hi, name], { clipPath: 'none' });
 }
