@@ -642,7 +642,7 @@ html.has-cursor .case * {
   height: 26px;
   background: var(--c-white);
   border-radius: 1000px;
-  font-size: 12px;
+  font-size: 14px;
   line-height: 10px;
   letter-spacing: -0.02em;
   color: var(--c-ink);
