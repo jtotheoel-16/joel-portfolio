@@ -144,6 +144,11 @@ html.anim [data-reveal-stagger] > * {
 html.anim [data-pill] {
   opacity: 0;
 }
+/* Home load: avatar + greeting build in (headerIntro.ts). Case-study pages show them immediately. */
+html.anim .home .site-header__avatar,
+html.anim .home .site-header__greeting {
+  opacity: 0;
+}
 
 @media (prefers-reduced-motion: reduce) {
   *,
