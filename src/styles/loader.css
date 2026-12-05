@@ -1,6 +1,6 @@
 /* =========================================================
    Page loader (first page of a visit): memoji faces cycle one at a time over a slowly rotating
-   star, for at least one full cycle (~1.2s, ending on the last face), then the overlay fades away.
+   star, for two full cycles (~2.4s, ending on the last face), then the overlay fades away.
    Shown only when html.is-loading is set by the inline head script (never for reduced motion,
    without JS, or on later pages of the same visit).
    ========================================================= */
@@ -13,7 +13,7 @@
   background: var(--page-bg);
   transition: opacity 0.45s var(--ease-liquid), visibility 0s linear 0.45s;
   /* Failsafe: never block the page if the script doesn't run. */
-  animation: loader-failsafe 0s linear 4s forwards;
+  animation: loader-failsafe 0s linear 5.5s forwards;
 }
 html:not(.anim) .loader,
 html.no-loader .loader {

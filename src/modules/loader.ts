@@ -1,11 +1,11 @@
 /**
  * Page loader (partials/loader.html), shown on the first page of a visit only. The faces cycle in CSS;
- * this module waits for at least one full cycle (~1.25s) AND the page being ready (load event + fonts),
+ * this module waits for two full cycles (~2.4s) AND the page being ready (load event + fonts),
  * then fades the loader out and lets the page's own build-ins start. `loaderDone` resolves at that
  * moment (immediately when no loader shows).
  */
-const MIN_MS = 1200; // one full cycle of the three faces (0.42s each), exiting on the last face
-const MAX_MS = 4000; // never hold the page longer than this
+const MIN_MS = 2440; // two full cycles of the three faces (1.26s each), exiting on the last face
+const MAX_MS = 5000; // never hold the page longer than this
 const FADE_MS = 450;
 
 const pageReady = (): Promise<unknown> =>
