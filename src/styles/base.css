@@ -144,13 +144,6 @@ html.anim [data-reveal-stagger] > * {
 html.anim [data-pill] {
   opacity: 0;
 }
-/* Home load: avatar, then "Hi,", then "I'm Joel" build in (headerIntro.ts). Case studies show them at once. */
-html.anim .home .site-header__avatar {
-  opacity: 0;
-}
-html.anim .home [data-greet] {
-  clip-path: inset(-20% 100% -20% 0%); /* written in left → right */
-}
 
 @media (prefers-reduced-motion: reduce) {
   *,

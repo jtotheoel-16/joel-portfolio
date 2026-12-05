@@ -41,9 +41,6 @@
   transform: rotate(-8deg) scale(1.08);
 }
 
-[data-greet] {
-  display: inline-block; /* lets each word group be revealed (clip-path) on its own */
-}
 .site-header__greeting {
   font-weight: 700;
   font-size: 14px;
