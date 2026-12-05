@@ -288,6 +288,13 @@ html.anim:not(.is-loading) .deck__progress {
   opacity: 0.2;
   cursor: default;
 }
+/* "Next study" on the last slide: a filled, more prominent call to action. */
+.deck__btn--next-study,
+.deck[data-theme='dark'] .deck__btn--next-study {
+  background: #000;
+  border-color: #000;
+  color: #fff;
+}
 
 /* =========================================================
    Layouts
@@ -684,8 +691,8 @@ html.anim:not(.is-loading) .deck__progress {
 /* ---- Closing ---- */
 .slide__closing {
   font-family: var(--f-vogue);
-  font-size: calc(var(--u) * 160);
-  line-height: 1;
+  font-size: calc(var(--u) * 200);
+  line-height: 0.8; /* 160px line at 200px, as in Figma */
 }
 
 /* =========================================================
@@ -992,7 +999,7 @@ html.anim:not(.is-loading) .deck__progress {
     line-height: 32px;
   }
   .slide__closing {
-    font-size: 72px;
+    font-size: 90px;
   }
 }
 
