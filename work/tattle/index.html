@@ -19,12 +19,16 @@
     <script>
       // Same as the home page: hide build-in elements before first paint only when we will animate them in.
       if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        document.documentElement.classList.add('anim');
+        document.documentElement.classList.add('anim', 'is-loading');
       }
     </script>
+    <link rel="preload" href="/images/loader/think.webp" as="image" type="image/webp" />
+    <link rel="preload" href="/images/loader/thumbs.webp" as="image" type="image/webp" />
+    <link rel="preload" href="/images/loader/wave.webp" as="image" type="image/webp" />
     <script type="module" src="/src/case-study.ts"></script>
   </head>
   <body class="case-study">
+    <!-- @include partials/loader.html -->
     <a class="skip-link" href="#deck">Skip to case study</a>
 
     <div class="page" id="top">

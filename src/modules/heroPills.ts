@@ -1,5 +1,6 @@
 import { gsap } from 'gsap';
 import { prefersReducedMotion } from './motion';
+import { loaderDone } from './loader';
 
 const POP_FROM = { opacity: 0, y: 28, scaleX: 0.55, scaleY: 0.35, transformOrigin: '0% 100%' };
 const POP_TO = { opacity: 1, y: 0, scaleX: 1, scaleY: 1, duration: 0.95, ease: 'elastic.out(1, 0.62)' };
@@ -37,6 +38,6 @@ export function initHeroPills(): void {
   };
 
   // Wait for the display fonts so pill widths and line heights are final before measuring.
-  const fontsReady = document.fonts?.ready ?? Promise.resolve();
-  Promise.race([fontsReady, new Promise((r) => setTimeout(r, 1200))]).then(play);
+  // Start once the page loader has finished (fonts are ready by then, so pill widths are final).
+  loaderDone.then(play);
 }

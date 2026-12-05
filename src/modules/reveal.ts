@@ -1,6 +1,7 @@
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { prefersReducedMotion } from './motion';
+import { loaderDone } from './loader';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -67,10 +68,13 @@ export function initReveals(): void {
     }
 
     if (kind === 'scale') {
-      gsap.fromTo(
-        el,
-        { opacity: 0, scale: 0.94, y: 24 },
-        { opacity: 1, scale: 1, y: 0, duration: 1.4, ease: EASE, delay: 0.1, clearProps: 'transform' },
+      // Hero: grows in as the page loader fades away.
+      loaderDone.then(() =>
+        gsap.fromTo(
+          el,
+          { opacity: 0, scale: 0.94, y: 24 },
+          { opacity: 1, scale: 1, y: 0, duration: 1.4, ease: EASE, delay: 0.1, clearProps: 'transform' },
+        ),
       );
       return;
     }

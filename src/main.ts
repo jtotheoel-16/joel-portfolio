@@ -3,6 +3,8 @@ import './styles/tokens.css';
 import './styles/fonts.css';
 import './styles/base.css';
 import './styles/sections.css';
+import './styles/loader.css';
+import './modules/loader';
 
 import { initSmoothScroll, initAnchorLinks, scrollToHashOnArrival } from './modules/smoothScroll';
 import { initReveals } from './modules/reveal';

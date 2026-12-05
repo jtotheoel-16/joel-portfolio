@@ -1,3 +1,5 @@
+import { loaderDone } from './loader';
+
 /**
  * Slide deck for case studies.
  *
@@ -143,10 +145,9 @@ export function initDeck(root: HTMLElement): void {
   go(fromHash(), { updateHash: location.hash !== '' });
   requestAnimationFrame(() => requestAnimationFrame(() => root.classList.remove('no-anim')));
 
-  // …then, once fonts are ready, build its content in just after the stage has grown in
+  // …then, once the page loader has finished, build its content in just after the stage has grown in
   // (the same load-in the home page gives its hero). Later slides use the normal short delay.
-  const fontsReady = document.fonts?.ready ?? Promise.resolve();
-  Promise.race([fontsReady, new Promise((r) => setTimeout(r, 1000))]).then(() => {
+  loaderDone.then(() => {
     root.style.setProperty('--intro', '450ms');
     root.classList.add('is-ready');
     setTimeout(() => root.style.removeProperty('--intro'), 1600);

@@ -5,6 +5,8 @@ import './styles/fonts.css';
 import './styles/base.css';
 import './styles/sections.css';
 import './styles/deck.css';
+import './styles/loader.css';
+import './modules/loader';
 
 import { initMobileMenu } from './modules/nav';
 import { initDeck } from './modules/deck';

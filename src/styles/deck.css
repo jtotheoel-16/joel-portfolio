@@ -166,7 +166,8 @@
 }
 
 /* Page load: the stage grows in like the home page's hero video, then the footer floats up.
-   (html.anim is only set when the visitor hasn't asked for reduced motion.) */
+   (html.anim is only set when the visitor hasn't asked for reduced motion; these wait for the page
+   loader to finish, which removes html.is-loading.) */
 @keyframes deck-stage-in {
   from {
     opacity: 0;
@@ -179,13 +180,13 @@
     transform: translateY(40px);
   }
 }
-html.anim .deck__stage {
+html.anim:not(.is-loading) .deck__stage {
   animation: deck-stage-in 1.4s cubic-bezier(0.16, 1, 0.3, 1) 0.1s both; /* GSAP expo.out */
 }
-html.anim .case-study .site-footer {
+html.anim:not(.is-loading) .case-study .site-footer {
   animation: deck-fade-up 1.2s cubic-bezier(0.16, 1, 0.3, 1) 0.5s both;
 }
-html.anim .deck__progress {
+html.anim:not(.is-loading) .deck__progress {
   animation: deck-fade-up 1.2s cubic-bezier(0.16, 1, 0.3, 1) 0.3s both;
 }
 
@@ -733,10 +734,10 @@ html.anim .deck__progress {
     order: 2;
   }
   /* The stage is display: contents here, so animate its parts instead. */
-  html.anim .deck__slides {
+  html.anim:not(.is-loading) .deck__slides {
     animation: deck-stage-in 1.4s cubic-bezier(0.16, 1, 0.3, 1) 0.1s both;
   }
-  html.anim .deck__nav {
+  html.anim:not(.is-loading) .deck__nav {
     animation: deck-fade-up 1.2s cubic-bezier(0.16, 1, 0.3, 1) 0.35s both;
   }
   .deck__nav,
