@@ -7,7 +7,7 @@
  */
 const MIN_MS = 2440; // two full cycles of the three faces (1.26s each), exiting on the last face
 const MAX_MS = 5000; // never hold the page longer than this
-const MORPH_MS = 560; // star → page frame
+const MORPH_MS = 600; // star → page frame
 const FADE_MS = 350; // overlay fades to reveal the page's content
 
 const pageReady = (): Promise<unknown> =>
