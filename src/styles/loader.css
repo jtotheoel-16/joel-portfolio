@@ -48,7 +48,7 @@ html.no-loader .loader {
 }
 .loader__faces {
   position: relative;
-  width: 85.71%; /* 240 / 280 */
+  width: 77.14%; /* 216 / 280: the Figma faces (240px) at 90% */
   aspect-ratio: 1;
 }
 
