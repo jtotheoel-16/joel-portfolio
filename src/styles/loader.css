@@ -11,9 +11,9 @@
   display: grid;
   place-items: center;
   background: var(--page-bg);
-  transition: opacity 0.45s var(--ease-liquid), visibility 0s linear 0.45s;
+  transition: opacity 0.4s ease, visibility 0s linear 0.4s;
   /* Failsafe: never block the page if the script doesn't run. */
-  animation: loader-failsafe 0s linear 5.5s forwards;
+  animation: loader-failsafe 0s linear 6.5s forwards;
 }
 html:not(.anim) .loader,
 html.no-loader .loader {
@@ -28,12 +28,16 @@ html.no-loader .loader {
   width: 187px;
   aspect-ratio: 1;
   animation: loader-mark-in 0.5s var(--ease-spring) both;
-  transition: transform 0.45s var(--ease-liquid);
 }
 @media (min-width: 768px) {
   .loader__mark {
     width: 280px;
   }
+}
+/* Grows on exit; the star inside keeps turning on its own. */
+.loader__grow {
+  position: absolute;
+  inset: 0;
 }
 .loader__shape {
   position: absolute;
@@ -101,15 +105,24 @@ html.no-loader .loader {
   }
 }
 
-/* Exit: the mark eases back a touch as the overlay fades. */
+/* Exit, step 1: the faces fade and the star grows (still turning) until its white fills the screen,
+   becoming the page's white frame. */
+.loader.is-expanding .loader__grow {
+  transform: scale(var(--cover, 8));
+  transition: transform 0.65s cubic-bezier(0.65, 0, 0.35, 1);
+}
+.loader.is-expanding .loader__faces {
+  opacity: 0;
+  transform: scale(0.85);
+  transition:
+    opacity 0.18s ease,
+    transform 0.25s ease;
+}
+.loader.is-expanding .loader__face {
+  animation-play-state: paused;
+}
+/* Exit, step 2: the overlay fades to reveal the page (its white card sits where the star was). */
 .loader.is-done {
   opacity: 0;
   visibility: hidden;
-}
-.loader.is-done .loader__mark {
-  transform: scale(0.86);
-}
-/* Hold whichever face is showing (normally the last) while the loader fades. */
-.loader.is-done .loader__face {
-  animation-play-state: paused;
 }
