@@ -43,7 +43,7 @@
 
 .site-header__greeting {
   font-weight: 700;
-  font-size: 14px;
+  font-size: 15.4px; /* mobile; 18px on desktop */
   line-height: 20px;
   color: var(--c-ink-soft);
   white-space: nowrap;
