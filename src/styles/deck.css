@@ -58,6 +58,7 @@
 }
 
 /* ---------- Slides ---------- */
+/* Slide backgrounds switch instantly (no fade, no movement); only the content builds in. */
 .slide {
   grid-area: 1 / 1;
   position: relative;
@@ -65,23 +66,11 @@
   isolation: isolate;
   opacity: 0;
   visibility: hidden;
-  transition:
-    opacity 0.35s ease,
-    transform 0.5s var(--ease-liquid),
-    visibility 0s linear 0.5s;
-}
-.slide.is-before {
-  transform: translateX(-14px);
-}
-.slide.is-after {
-  transform: translateX(14px);
 }
 .slide.is-active {
   z-index: 1;
   opacity: 1;
   visibility: visible;
-  transform: none;
-  transition-delay: 0s;
 }
 
 .slide[data-theme='dark'] {
@@ -137,19 +126,15 @@
   transition-delay: calc(var(--intro, 0ms) + var(--swap, 0ms) + 110ms + var(--i, 0) * 70ms);
 }
 
-/* Content always builds in after its background is in place:
-   - different backgrounds: wait for the slide's cross-fade (~350ms) before the text starts
-   - same background: no cross-fade or drift; the outgoing text fades out on a transparent copy of
-     the old slide, then the new text fades up. */
+/* Content builds in just after its background appears:
+   - different backgrounds: the new background is there instantly; the content starts a beat later
+   - same background: the outgoing text fades out on a transparent copy of the old slide, then the
+     new text builds in. */
 .deck {
-  --swap: 280ms;
+  --swap: 60ms;
 }
 .deck.same-bg {
   --swap: 140ms;
-}
-.deck.same-bg .slide {
-  transition: none;
-  transform: none;
 }
 .deck.same-bg .slide.is-leaving {
   z-index: 2;
