@@ -749,48 +749,36 @@ html.anim:not(.is-loading) .deck__meta {
   }
   .deck__slides {
     position: relative;
-    height: max(440px, calc(100svh - 189px)); /* arrows sit just above the bottom of the screen; the footer can fall below the fold */
-    border-radius: 16px;
-    overflow: hidden;
+    /* Tall enough to fill the phone, but the arrows (inside the slide) stay well clear of the browser's
+       bottom toolbar; the progress row sits beneath and the footer can fall below the fold. */
+    height: max(440px, calc(100svh - 189px - env(safe-area-inset-bottom, 0px)));
   }
   .slide__inner {
-    inset: 32px 24px;
+    inset: 32px 24px 72px; /* bottom room for the arrows */
   }
   .glow {
     transform: scale(1.8);
   }
 
-  /* Mobile order: slide, progress bar (12px below), then the arrow buttons. */
+  /* Mobile: the arrows sit inside the slide, bottom-centre, as on desktop; the progress row follows. */
   .deck__stage {
-    display: contents;
-  }
-  .deck__slides {
-    order: 0;
+    position: relative;
+    aspect-ratio: auto;
+    border-radius: 16px;
+    overflow: hidden;
   }
   .deck__meta {
-    order: 1;
     margin-top: 4px; /* 8px flex gap + 4px = 12px below the slide */
   }
   .deck__nav {
-    order: 2;
-  }
-  /* The stage is display: contents here, so animate its parts instead. */
-  html.anim:not(.is-loading) .deck__slides {
-    animation: deck-stage-in 1.4s cubic-bezier(0.16, 1, 0.3, 1) 0.1s both;
-  }
-  html.anim:not(.is-loading) .deck__nav {
-    animation: deck-fade-up 1.2s cubic-bezier(0.16, 1, 0.3, 1) 0.35s both;
-  }
-  .deck__nav,
-  .deck[data-theme='dark'] .deck__nav {
-    position: static;
-    transform: none;
-    color: #000;
+    bottom: 16px;
+    gap: 8px;
   }
   .deck__btn {
-    flex: 1;
-    gap: 10px;
+    min-width: 56px;
     height: 40px;
+    padding: 0 16px;
+    gap: 10px;
     font-size: 16px;
   }
   .deck__btn svg {
@@ -960,7 +948,7 @@ html.anim:not(.is-loading) .deck__meta {
 
   /* Identity: one column; scrolls inside the slide on short phones */
   .slide--identity .slide__inner {
-    inset: 28px 24px 20px;
+    inset: 28px 24px 72px;
     overflow-y: auto;
     overscroll-behavior: contain;
   }
@@ -1030,7 +1018,7 @@ html.anim:not(.is-loading) .deck__meta {
     flex-direction: column;
     justify-content: center;
     gap: 20px;
-    inset: 32px 16px;
+    inset: 32px 16px 72px;
   }
   .slide--screens .slide__aside {
     padding: 0 8px;
