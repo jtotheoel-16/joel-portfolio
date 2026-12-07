@@ -226,7 +226,7 @@ html.anim:not(.is-loading) .deck__progress {
   position: absolute;
   z-index: 3;
   left: 50%;
-  bottom: calc(var(--u) * 24);
+  bottom: calc(var(--u) * 10);
   transform: translateX(-50%);
   display: flex;
   gap: max(6px, calc(var(--u) * 8));
@@ -415,69 +415,62 @@ html.anim:not(.is-loading) .deck__progress {
   color: #f9faee;
 }
 
-/* ---- Equation (positions are Figma coordinates inside the 1180×629 content box) ---- */
+/* ---- Equation: a centred row (64px gaps), each glyph 160 tall with its caption 40px below ---- */
 .equation {
   position: absolute;
   inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: calc(var(--u) * 64);
   font-weight: 350;
   color: #616161;
 }
 .equation__item {
-  position: absolute;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(var(--u) * 40);
   margin: 0;
-  top: calc(var(--u) * 234.5);
 }
 .equation__item img {
   width: 100%;
   height: auto;
 }
 .equation__item > figcaption {
-  position: absolute;
-  left: 50%;
-  transform: translateX(-50%);
   white-space: nowrap;
   font-size: calc(var(--u) * 18);
-  line-height: calc(var(--u) * 26);
-}
-.equation__item--ink {
-  left: calc(var(--u) * 180.5);
-  width: calc(var(--u) * 112);
-}
-.equation__item--ink > figcaption {
-  top: calc(var(--u) * 198.5);
   line-height: calc(var(--u) * 30);
 }
+.equation__item--ink {
+  width: calc(var(--u) * 112);
+}
 .equation__item--t {
-  left: calc(var(--u) * 440.5);
   width: calc(var(--u) * 160);
 }
-.equation__item--t > figcaption {
-  top: calc(var(--u) * 200.5);
-}
+/* The mark's caption is the three numbered labels, placed around it (Figma coordinates in its column). */
 .equation__item--mark {
-  left: calc(var(--u) * 762.5);
   width: calc(var(--u) * 237);
+  padding-bottom: calc(var(--u) * 70); /* keeps the mark level with the drop and T */
 }
 .equation__item--mark > figcaption {
+  position: absolute;
   inset: 0;
-  transform: none;
 }
 .equation__op {
-  position: absolute;
-  top: 0;
-  bottom: 0;
   display: flex;
   align-items: center;
   justify-content: center;
+  height: calc(var(--u) * 160);
+  margin-bottom: calc(var(--u) * 70);
   font-size: calc(var(--u) * 100);
   line-height: calc(var(--u) * 30);
 }
 .equation__op:nth-of-type(1) {
-  left: calc(var(--u) * 332.5);
   width: calc(var(--u) * 68);
 }
 .equation__op:nth-of-type(2) {
-  left: calc(var(--u) * 640.5);
   width: calc(var(--u) * 82);
 }
 .equation__labels {
@@ -496,16 +489,16 @@ html.anim:not(.is-loading) .deck__progress {
   white-space: nowrap;
 }
 .equation__labels li:nth-child(1) {
-  left: calc(var(--u) * -25.5);
+  left: calc(var(--u) * 4.5);
   top: calc(var(--u) * -59.5);
 }
 .equation__labels li:nth-child(2) {
-  left: calc(var(--u) * 159.5);
+  left: calc(var(--u) * 130.5);
   top: calc(var(--u) * -59.5);
 }
 .equation__labels li:nth-child(3) {
   left: calc(var(--u) * 30.5);
-  top: calc(var(--u) * 180.5);
+  top: calc(var(--u) * 179.5);
 }
 .equation__labels span {
   display: grid;
@@ -519,31 +512,41 @@ html.anim:not(.is-loading) .deck__progress {
   color: #fff;
 }
 
-/* ---- Visual identity ---- */
+/* ---- Brand visual identity: label | type + colours | gradients + iconography ---- */
 .slide--identity .slide__inner {
   align-items: stretch;
   justify-content: flex-start;
   text-align: left;
 }
 .identity {
-  display: flex;
-  gap: calc(var(--u) * 40);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: calc(var(--u) * 16);
+  height: 100%;
 }
-.identity__left {
+/* Short description in the first column (shared with slide--screens). */
+.slide__aside {
+  align-self: center;
+  font-weight: 350;
+  font-size: calc(var(--u) * 20);
+  line-height: calc(var(--u) * 28);
+  text-align: left;
+}
+.identity__col {
   display: flex;
   flex-direction: column;
-  gap: calc(var(--u) * 40);
-  width: calc(var(--u) * 616);
+  gap: calc(var(--u) * 24);
+  min-width: 0;
 }
-.identity__right {
-  display: flex;
-  flex-direction: column;
-  gap: calc(var(--u) * 40);
-  width: calc(var(--u) * 524);
+.identity .identity__col + .identity__col {
+  margin-left: calc(var(--u) * 24); /* 16 grid gap + 24 = Figma's 40px between the two columns */
 }
 .identity__group {
   display: flex;
   flex-direction: column;
+  gap: calc(var(--u) * 16);
+}
+.identity__col:last-child .identity__group {
   gap: calc(var(--u) * 24);
 }
 .identity__label {
@@ -554,30 +557,29 @@ html.anim:not(.is-loading) .deck__progress {
 }
 .identity__gradients {
   display: grid;
-  grid-template-columns: repeat(2, calc(var(--u) * 300));
   gap: calc(var(--u) * 16);
 }
 .identity__gradients img {
   width: 100%;
-  aspect-ratio: 300 / 169;
+  aspect-ratio: 370.67 / 208.5;
   object-fit: cover;
 }
-.identity__headline {
+.identity__icons {
   display: flex;
   align-items: center;
-  gap: calc(var(--u) * 16);
-  font-weight: 350;
-  font-size: calc(var(--u) * 40);
-  line-height: 1;
-  color: #d9d9d9;
+  gap: calc(var(--u) * 40);
 }
-.identity__headline img {
-  width: calc(var(--u) * 35.55);
+.identity__mark {
+  width: calc(var(--u) * 59.25);
 }
 /* Verified badge: pops in, holds, pops out, on a loop (recreated from the 2.7s GIF in Figma with one
    still image and a CSS scale, so it stays a few KB and sharp). Plays only while its slide is showing. */
+.identity__badge {
+  display: block;
+  line-height: 0;
+}
 .identity__badge img {
-  width: calc(var(--u) * 80);
+  width: calc(var(--u) * 64);
   transform: scale(0);
 }
 .slide.is-active .identity__badge img {
@@ -611,7 +613,7 @@ html.anim:not(.is-loading) .deck__progress {
   color: #fff;
 }
 .identity__type + .identity__type {
-  margin-top: calc(var(--u) * -16); /* 8px gap in Figma, inside a 24px-gap group */
+  margin-top: calc(var(--u) * -8); /* 8px gap in Figma, inside a 16px-gap group */
 }
 .identity__type--vogue {
   font-family: var(--f-vogue);
@@ -625,15 +627,17 @@ html.anim:not(.is-loading) .deck__progress {
   gap: calc(var(--u) * 16);
 }
 .swatches__col {
+  flex: 1;
   display: flex;
   flex-direction: column;
   gap: calc(var(--u) * 8);
+  height: calc(var(--u) * 436);
 }
 .swatch {
   display: flex;
   align-items: flex-end;
   justify-content: flex-end;
-  width: calc(var(--u) * 200);
+  width: 100%;
   height: calc(var(--u) * 103);
   padding: calc(var(--u) * 24);
   border-radius: 1000px;
@@ -645,10 +649,40 @@ html.anim:not(.is-loading) .deck__progress {
   line-height: 1.2;
 }
 .swatches__col--tall .swatch {
-  height: calc(var(--u) * 140);
+  flex: 1;
+  height: auto;
 }
 .swatch--outline {
   border: 1px solid #616161;
+}
+
+/* ---- Screens: a short description, then three phone screens in a row ---- */
+.slide--screens .slide__inner {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  column-gap: calc(var(--u) * 24);
+  align-items: start;
+  justify-content: stretch;
+  text-align: left;
+}
+.slide--screens .slide__aside {
+  align-self: stretch;
+  display: flex;
+  align-items: center;
+}
+.screens {
+  grid-column: span 3;
+  display: flex;
+  gap: calc(var(--u) * 24);
+}
+.screens__img {
+  flex: 1;
+  min-width: 0;
+  aspect-ratio: 428 / 926;
+  object-fit: cover;
+  object-position: top;
+  border-radius: calc(var(--u) * 24);
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.08);
 }
 
 /* ---- CTA ---- */
@@ -911,49 +945,34 @@ html.anim:not(.is-loading) .deck__progress {
 
   /* Identity: one column; scrolls inside the slide on short phones */
   .slide--identity .slide__inner {
+    inset: 28px 24px 20px;
     overflow-y: auto;
     overscroll-behavior: contain;
   }
-  .slide--identity .slide__inner {
-    inset: 28px 24px 20px;
-  }
   .identity {
+    display: flex;
     flex-direction: column;
     gap: 16px;
+    height: auto;
   }
-  .identity__left,
-  .identity__right {
-    width: 100%;
+  .slide__aside {
+    font-size: 18px;
+    line-height: 24px;
+  }
+  .identity .slide__aside {
+    align-self: flex-start;
+  }
+  .identity__col,
+  .identity .identity__col + .identity__col {
     gap: 16px;
+    margin-left: 0;
   }
-  /* Badge sits at the end of the headline row to save height. */
-  .identity__left {
-    position: relative;
-  }
-  .identity__badge {
-    position: absolute;
-    top: -6px;
-    right: 0;
-  }
-  .identity__badge img {
-    width: 36px;
-  }
-  .identity__group {
+  .identity__group,
+  .identity__col:last-child .identity__group {
     gap: 8px;
   }
   .identity__label {
     font-size: 10px;
-  }
-  .identity__gradients {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 6px;
-  }
-  .identity__headline {
-    gap: 10px;
-    font-size: 20px;
-  }
-  .identity__headline img {
-    width: 24px;
   }
   .identity__type {
     font-size: 24px;
@@ -961,19 +980,54 @@ html.anim:not(.is-loading) .deck__progress {
   .identity__type + .identity__type {
     margin-top: -4px;
   }
+  .identity__gradients {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 6px;
+  }
+  .identity__icons {
+    gap: 20px;
+  }
+  .identity__badge img {
+    width: 36px;
+  }
+  .identity__mark {
+    width: 34px;
+  }
   .swatches {
     gap: 8px;
   }
   .swatches__col {
-    flex: 1;
     gap: 5px;
+    height: auto;
   }
   .swatch,
   .swatches__col--tall .swatch {
+    flex: none;
     width: 100%;
     height: 34px;
     padding: 4px 14px;
     font-size: 8px;
+  }
+
+  /* Screens: description on top, the three screens side by side below */
+  .slide--screens .slide__inner {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 20px;
+    inset: 32px 16px;
+  }
+  .slide--screens .slide__aside {
+    padding: 0 8px;
+    text-align: center;
+    justify-content: center;
+  }
+  .screens {
+    gap: 8px;
+    width: 100%;
+  }
+  .screens__img {
+    border-radius: 12px;
   }
 
   /* CTA + closing */
