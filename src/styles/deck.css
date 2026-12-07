@@ -200,13 +200,13 @@ html.anim:not(.is-loading) .deck__meta {
   );
 }
 
-/* ---------- Progress bar + slide counter (below the slide, 4px gap) ---------- */
+/* ---------- Progress bar + slide counter (below the slide, 12px gap) ---------- */
 .deck__meta {
   display: flex;
   align-items: center;
   gap: 12px;
   height: 6px; /* the bar's height: the counter centres on it without pushing the bar down */
-  margin-top: 4px;
+  margin-top: 12px;
   transition: opacity 0.35s ease;
 }
 .deck.is-first .deck__meta {
@@ -749,7 +749,7 @@ html.anim:not(.is-loading) .deck__meta {
   }
   .deck__slides {
     position: relative;
-    height: max(440px, calc(100svh - 181px)); /* arrows sit just above the bottom of the screen; the footer can fall below the fold */
+    height: max(440px, calc(100svh - 189px)); /* arrows sit just above the bottom of the screen; the footer can fall below the fold */
     border-radius: 16px;
     overflow: hidden;
   }
@@ -760,7 +760,7 @@ html.anim:not(.is-loading) .deck__meta {
     transform: scale(1.8);
   }
 
-  /* Mobile order: slide, progress bar (4px below), then the arrow buttons. */
+  /* Mobile order: slide, progress bar (12px below), then the arrow buttons. */
   .deck__stage {
     display: contents;
   }
@@ -769,7 +769,7 @@ html.anim:not(.is-loading) .deck__meta {
   }
   .deck__meta {
     order: 1;
-    margin-top: -4px; /* 8px flex gap − 4px */
+    margin-top: 4px; /* 8px flex gap + 4px = 12px below the slide */
   }
   .deck__nav {
     order: 2;
