@@ -171,7 +171,7 @@ html.anim:not(.is-loading) .deck__stage {
 html.anim:not(.is-loading) .case-study .site-footer {
   animation: deck-fade-up 1.2s cubic-bezier(0.16, 1, 0.3, 1) 0.5s both;
 }
-html.anim:not(.is-loading) .deck__progress {
+html.anim:not(.is-loading) .deck__meta {
   animation: deck-fade-up 1.2s cubic-bezier(0.16, 1, 0.3, 1) 0.3s both;
 }
 
@@ -200,17 +200,32 @@ html.anim:not(.is-loading) .deck__progress {
   );
 }
 
-/* ---------- Progress bar (below the slide, 4px gap) ---------- */
-.deck__progress {
-  height: 6px;
+/* ---------- Progress bar + slide counter (below the slide, 4px gap) ---------- */
+.deck__meta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 6px; /* the bar's height: the counter centres on it without pushing the bar down */
   margin-top: 4px;
+  transition: opacity 0.35s ease;
+}
+.deck.is-first .deck__meta {
+  opacity: 0; /* hidden on the title slide; keeps its space so nothing shifts */
+}
+.deck__progress {
+  flex: 1;
+  height: 6px;
   border-radius: 16px;
   overflow: hidden;
   background: rgba(0, 0, 0, 0.08);
-  transition: opacity 0.35s ease;
 }
-.deck.is-first .deck__progress {
-  opacity: 0; /* hidden on the title slide; keeps its space so nothing shifts */
+.deck__count {
+  font-weight: 500;
+  font-size: 12px;
+  line-height: 12px;
+  font-variant-numeric: tabular-nums;
+  color: #616161;
+  white-space: nowrap;
 }
 .deck__progress span {
   display: block;
@@ -752,7 +767,7 @@ html.anim:not(.is-loading) .deck__progress {
   .deck__slides {
     order: 0;
   }
-  .deck__progress {
+  .deck__meta {
     order: 1;
     margin-top: -4px; /* 8px flex gap − 4px */
   }

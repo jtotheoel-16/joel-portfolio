@@ -31,6 +31,7 @@ public/                    fonts, images, video (served as-is)
 Each case study is a slide deck at `work/<name>/index.html` (see `work/tattle/` for the template).
 
 - **Navigation:** ←/→ keys, the on-screen arrows, or swiping on touch screens. Each slide has its own link (`/work/tattle/#5`).
+- **Progress:** a bar and a slide counter ("7 / 20") sit just below the slide; both update automatically from the number of slides.
 - **Header and footer** are shared from `partials/` through a small include in `vite.config.ts`, so edit them in one place.
 - **Logic and styles:** `src/modules/deck.ts` (behavior) and `src/styles/deck.css` (layouts, documented at the top of the file).
 

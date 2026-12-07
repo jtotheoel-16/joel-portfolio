@@ -10,6 +10,7 @@ import { loaderDone } from './loader';
  *       [data-build="row"]       on a container whose [data-step] children sit side by side: they slide in
  *                                horizontally in the direction of travel (desktop) instead of fading up
  *     [data-deck-progress]       progress fill
+ *     [data-deck-current|total]  slide counter beside the progress bar ("7 / 20")
  *     [data-deck-prev|next]      arrow buttons
  *     [data-deck-next-study]     link shown in place of "next" on the last slide
  *     [data-deck-status]         visually hidden "Slide 3 of 17" for screen readers
@@ -28,6 +29,8 @@ export function initDeck(root: HTMLElement): void {
   const next = root.querySelector<HTMLButtonElement>('[data-deck-next]');
   const nextStudy = root.querySelector<HTMLAnchorElement>('[data-deck-next-study]');
   const status = root.querySelector<HTMLElement>('[data-deck-status]');
+  const current = root.querySelector<HTMLElement>('[data-deck-current]');
+  const total = root.querySelector<HTMLElement>('[data-deck-total]');
   const last = slides.length - 1;
   let index = -1;
   let leaving: HTMLElement | null = null;
@@ -37,6 +40,8 @@ export function initDeck(root: HTMLElement): void {
   const bgKey = (slide: HTMLElement): string =>
     slide.dataset.bg ??
     [slide.dataset.theme ?? 'light', ...Array.from(slide.querySelectorAll(':scope > .glow'), (g) => g.getAttribute('style') ?? '')].join('|');
+
+  if (total) total.textContent = String(slides.length);
 
   // Number each slide's build-in steps so CSS can stagger them (transition-delay uses --i).
   slides.forEach((slide, n) => {
@@ -93,6 +98,7 @@ export function initDeck(root: HTMLElement): void {
     }
     if (nextStudy) nextStudy.hidden = i !== last;
     if (status) status.textContent = `Slide ${i + 1} of ${slides.length}`;
+    if (current) current.textContent = String(i + 1);
 
     // replaceState: moving through slides shouldn't flood the Back button's history.
     if (updateHash) history.replaceState(null, '', `#${i + 1}`);
