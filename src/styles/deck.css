@@ -749,9 +749,10 @@ html.anim:not(.is-loading) .deck__meta {
   }
   .deck__slides {
     position: relative;
-    /* Tall enough to fill the phone, but the arrows (inside the slide) stay well clear of the browser's
-       bottom toolbar; the progress row sits beneath and the footer can fall below the fold. */
-    height: max(440px, calc(100svh - 189px - env(safe-area-inset-bottom, 0px)));
+    /* Leaves ~150px under the arrows (inside the slide) so they stay above phone browsers' bottom
+       toolbars, including ones that float over the page; the progress row sits beneath and the
+       footer can fall below the fold. */
+    height: max(400px, calc(100svh - 249px - env(safe-area-inset-bottom, 0px)));
   }
   .slide__inner {
     inset: 32px 24px 72px; /* bottom room for the arrows */
