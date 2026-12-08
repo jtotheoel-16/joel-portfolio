@@ -202,15 +202,15 @@ html.anim:not(.is-loading) .case-study .site-footer {
   z-index: 3;
   left: calc(var(--u) * 10);
   bottom: calc(var(--u) * 10);
+  /* small pill, bottom-aligned with the arrows (Figma 2070:110: 12/14 text, 4×8 padding) */
   display: flex;
   align-items: center;
-  height: max(32px, calc(var(--u) * 40));
-  padding: 0 max(10px, calc(var(--u) * 12));
+  padding: max(3px, calc(var(--u) * 4)) max(7px, calc(var(--u) * 8));
   border: 2px solid currentColor;
-  border-radius: max(6px, calc(var(--u) * 8));
+  border-radius: 999px;
   font-weight: 350;
-  font-size: max(12px, calc(var(--u) * 14));
-  line-height: 1;
+  font-size: max(11px, calc(var(--u) * 12));
+  line-height: max(13px, calc(var(--u) * 14));
   font-variant-numeric: tabular-nums;
   color: #000;
   white-space: nowrap;
@@ -761,9 +761,9 @@ html.anim:not(.is-loading) .case-study .site-footer {
   .deck__count {
     left: 16px;
     bottom: 16px;
-    height: 40px;
-    padding: 0 12px;
-    font-size: 14px;
+    padding: 4px 8px;
+    font-size: 12px;
+    line-height: 14px;
   }
   .deck__nav {
     bottom: 16px;
