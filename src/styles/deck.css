@@ -208,7 +208,7 @@ html.anim:not(.is-loading) .case-study .site-footer {
   padding: max(3px, calc(var(--u) * 4)) max(7px, calc(var(--u) * 8));
   border: 2px solid currentColor;
   border-radius: 999px;
-  font-weight: 350;
+  font-weight: 500; /* Suisse Medium */
   font-size: max(11px, calc(var(--u) * 12));
   line-height: max(13px, calc(var(--u) * 14));
   font-variant-numeric: tabular-nums;
