@@ -9,8 +9,7 @@ import { loaderDone } from './loader';
  *       [data-step]              elements that build in, in order, when their slide appears
  *       [data-build="row"]       on a container whose [data-step] children sit side by side: they slide in
  *                                horizontally in the direction of travel (desktop) instead of fading up
- *     [data-deck-progress]       progress fill
- *     [data-deck-current|total]  slide counter beside the progress bar ("7 / 20")
+ *     [data-deck-current|total]  slide counter in the slide's bottom-left corner ("07/20")
  *     [data-deck-prev|next]      arrow buttons
  *     [data-deck-next-study]     link shown in place of "next" on the last slide
  *     [data-deck-status]         visually hidden "Slide 3 of 17" for screen readers
@@ -24,7 +23,6 @@ export function initDeck(root: HTMLElement): void {
   const slides = Array.from(root.querySelectorAll<HTMLElement>('[data-slide]'));
   if (!slides.length) return;
 
-  const progress = root.querySelector<HTMLElement>('[data-deck-progress]');
   const prev = root.querySelector<HTMLButtonElement>('[data-deck-prev]');
   const next = root.querySelector<HTMLButtonElement>('[data-deck-next]');
   const nextStudy = root.querySelector<HTMLAnchorElement>('[data-deck-next-study]');
@@ -41,7 +39,8 @@ export function initDeck(root: HTMLElement): void {
     slide.dataset.bg ??
     [slide.dataset.theme ?? 'light', ...Array.from(slide.querySelectorAll(':scope > .glow'), (g) => g.getAttribute('style') ?? '')].join('|');
 
-  if (total) total.textContent = String(slides.length);
+  const pad = (n: number) => String(n).padStart(2, '0');
+  if (total) total.textContent = pad(slides.length);
 
   // Number each slide's build-in steps so CSS can stagger them (transition-delay uses --i).
   slides.forEach((slide, n) => {
@@ -90,7 +89,6 @@ export function initDeck(root: HTMLElement): void {
 
     root.dataset.theme = slides[i].dataset.theme ?? 'light';
     root.classList.toggle('is-first', i === 0);
-    if (progress) progress.style.width = `${(i / last) * 100}%`;
     if (prev) prev.disabled = i === 0;
     if (next) {
       next.disabled = i === last;
@@ -98,7 +96,7 @@ export function initDeck(root: HTMLElement): void {
     }
     if (nextStudy) nextStudy.hidden = i !== last;
     if (status) status.textContent = `Slide ${i + 1} of ${slides.length}`;
-    if (current) current.textContent = String(i + 1);
+    if (current) current.textContent = pad(i + 1);
 
     // replaceState: moving through slides shouldn't flood the Back button's history.
     if (updateHash) history.replaceState(null, '', `#${i + 1}`);

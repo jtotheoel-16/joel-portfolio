@@ -38,7 +38,7 @@
   color: var(--c-ink);
 }
 
-/* The slide area (slides + desktop arrows); the progress bar sits just below it. */
+/* The slide area: slides, arrows and slide counter. */
 .deck__stage {
   position: relative;
   aspect-ratio: 1260 / 709;
@@ -171,13 +171,9 @@ html.anim:not(.is-loading) .deck__stage {
 html.anim:not(.is-loading) .case-study .site-footer {
   animation: deck-fade-up 1.2s cubic-bezier(0.16, 1, 0.3, 1) 0.5s both;
 }
-html.anim:not(.is-loading) .deck__meta {
-  animation: deck-fade-up 1.2s cubic-bezier(0.16, 1, 0.3, 1) 0.3s both;
-}
 
 .no-anim .slide,
-.no-anim [data-step],
-.no-anim .deck__progress span {
+.no-anim [data-step] {
   transition: none !important;
 }
 
@@ -200,40 +196,34 @@ html.anim:not(.is-loading) .deck__meta {
   );
 }
 
-/* ---------- Progress bar + slide counter (below the slide, 12px gap) ---------- */
-.deck__meta {
+/* ---------- Slide counter (bottom-left inside the slide, level with the arrows) ---------- */
+.deck__count {
+  position: absolute;
+  z-index: 3;
+  left: calc(var(--u) * 10);
+  bottom: calc(var(--u) * 10);
   display: flex;
   align-items: center;
-  gap: 12px;
-  height: 6px; /* the bar's height: the counter centres on it without pushing the bar down */
-  margin-top: 12px;
-  transition: opacity 0.35s ease;
-}
-.deck.is-first .deck__meta {
-  opacity: 0; /* hidden on the title slide; keeps its space so nothing shifts */
-}
-.deck__progress {
-  flex: 1;
-  height: 6px;
-  border-radius: 16px;
-  overflow: hidden;
-  background: rgba(0, 0, 0, 0.08);
-}
-.deck__count {
-  font-weight: 500;
-  font-size: 12px;
-  line-height: 12px;
+  height: max(32px, calc(var(--u) * 40));
+  padding: 0 max(10px, calc(var(--u) * 12));
+  border: 2px solid currentColor;
+  border-radius: max(6px, calc(var(--u) * 8));
+  font-weight: 350;
+  font-size: max(12px, calc(var(--u) * 14));
+  line-height: 1;
   font-variant-numeric: tabular-nums;
-  color: #616161;
+  color: #000;
   white-space: nowrap;
+  opacity: 0.8;
+  transition:
+    opacity 0.35s ease,
+    color 0.35s ease;
 }
-.deck__progress span {
-  display: block;
-  height: 100%;
-  width: 0;
-  border-radius: 16px;
-  background: var(--accent);
-  transition: width 0.5s var(--ease-liquid);
+.deck[data-theme='dark'] .deck__count {
+  color: #f9faee;
+}
+.deck.is-first .deck__count {
+  opacity: 0; /* hidden on the title slide */
 }
 
 /* ---------- Arrows ---------- */
@@ -750,7 +740,7 @@ html.anim:not(.is-loading) .deck__meta {
   .deck__slides {
     position: relative;
     /* Leaves ~150px under the arrows (inside the slide) so they stay above phone browsers' bottom
-       toolbars, including ones that float over the page; the progress row sits beneath and the
+       toolbars, including ones that float over the page; the
        footer can fall below the fold. */
     height: max(400px, calc(100svh - 249px - env(safe-area-inset-bottom, 0px)));
   }
@@ -761,15 +751,19 @@ html.anim:not(.is-loading) .deck__meta {
     transform: scale(1.8);
   }
 
-  /* Mobile: the arrows sit inside the slide, bottom-centre, as on desktop; the progress row follows. */
+  /* Mobile: the arrows (bottom-centre) and counter (bottom-left) sit inside the slide, as on desktop. */
   .deck__stage {
     position: relative;
     aspect-ratio: auto;
     border-radius: 16px;
     overflow: hidden;
   }
-  .deck__meta {
-    margin-top: 4px; /* 8px flex gap + 4px = 12px below the slide */
+  .deck__count {
+    left: 16px;
+    bottom: 16px;
+    height: 40px;
+    padding: 0 12px;
+    font-size: 14px;
   }
   .deck__nav {
     bottom: 16px;
@@ -1048,8 +1042,7 @@ html.anim:not(.is-loading) .deck__meta {
 
 @media (prefers-reduced-motion: reduce) {
   .slide,
-  [data-step],
-  .deck__progress span {
+  [data-step] {
     transition: none !important;
     transform: none !important;
   }

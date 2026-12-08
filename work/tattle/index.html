@@ -2,7 +2,7 @@
 <!--
   Case study template.
   To make a new study: copy this folder, change the two colors on <html> (--page-bg around the card,
-  --accent for the progress bar, eyebrows and highlights), then edit the slides below. Each <article
+  --accent for eyebrows, highlights and glows), then edit the slides below. Each <article
   class="slide"> is one slide; its layout class (slide--statement, slide--cards, …) is documented in
   src/styles/deck.css. Finally add the page to build.rollupOptions.input in vite.config.ts.
 -->
@@ -314,6 +314,7 @@
               </article>
             </div>
 
+            <p class="deck__count" aria-hidden="true"><span data-deck-current>01</span>/<span data-deck-total>20</span></p>
             <nav class="deck__nav" aria-label="Slides">
               <button class="deck__btn" type="button" data-deck-prev aria-label="Previous slide">
                 <svg width="20" height="16" viewBox="16.99 12.63 22.01 14.74" aria-hidden="true"><path fill="currentColor" d="M38 20L38 19L18 19L18 20L18 21L38 21L38 20ZM17.2929 19.2929C16.9024 19.6834 16.9024 20.3166 17.2929 20.7071L23.6569 27.0711C24.0474 27.4616 24.6805 27.4616 25.0711 27.0711C25.4616 26.6805 25.4616 26.0474 25.0711 25.6569L19.4142 20L25.0711 14.3431C25.4616 13.9526 25.4616 13.3195 25.0711 12.9289C24.6805 12.5384 24.0474 12.5384 23.6569 12.9289L17.2929 19.2929Z"/></svg>
@@ -327,11 +328,6 @@
               </a>
               <p class="sr-only" data-deck-status></p>
             </nav>
-            </div>
-
-            <div class="deck__meta">
-              <div class="deck__progress" aria-hidden="true"><span data-deck-progress></span></div>
-              <p class="deck__count" aria-hidden="true"><span data-deck-current>1</span> / <span data-deck-total>20</span></p>
             </div>
           </section>
         </main>

@@ -31,14 +31,14 @@ public/                    fonts, images, video (served as-is)
 Each case study is a slide deck at `work/<name>/index.html` (see `work/tattle/` for the template).
 
 - **Navigation:** ←/→ keys, the on-screen arrows, or swiping on touch screens. Each slide has its own link (`/work/tattle/#5`).
-- **Progress:** a bar and a slide counter ("7 / 20") sit just below the slide; both update automatically from the number of slides.
+- **Progress:** a slide counter ("07/20") sits in each slide's bottom-left corner, level with the arrows; it updates automatically from the number of slides.
 - **Header and footer** are shared from `partials/` through a small include in `vite.config.ts`, so edit them in one place.
 - **Logic and styles:** `src/modules/deck.ts` (behavior) and `src/styles/deck.css` (layouts, documented at the top of the file).
 
 ### Add a new case study
 
 1. Copy `work/tattle/` to `work/<name>/`.
-2. On the `<html>` tag, set `--page-bg` (the color around the card) and `--accent` (progress bar, eyebrows, highlights).
+2. On the `<html>` tag, set `--page-bg` (the color around the card) and `--accent` (eyebrows, highlights, glows).
 3. Edit the slides. Each `<article class="slide …">` is one slide. Pick a layout class (`slide--statement`, `slide--cards`, `slide--logo`, `slide--equation`, `slide--identity`, `slide--cta`, `slide--closing`) and a `data-theme` (`dark`, `light` or `title`). Mark the elements that should fade in with `data-step`.
 4. Put images in `public/images/work/<name>/`.
 5. Add the page to `build.rollupOptions.input` in `vite.config.ts`.
