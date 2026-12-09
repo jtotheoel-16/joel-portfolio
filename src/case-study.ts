@@ -10,8 +10,10 @@ import './modules/loader';
 
 import { initMobileMenu } from './modules/nav';
 import { initDeck } from './modules/deck';
+import { initAvatarFollow } from './modules/avatarFollow';
 
 initMobileMenu();
+initAvatarFollow();
 
 const deck = document.querySelector<HTMLElement>('[data-deck]');
 if (deck) initDeck(deck);

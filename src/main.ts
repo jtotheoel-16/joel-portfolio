@@ -12,6 +12,7 @@ import { initHeroPills } from './modules/heroPills';
 import { initMobileMenu } from './modules/nav';
 import { initCaseCursor } from './modules/cursor';
 import { initBitesDrag } from './modules/bites';
+import { initAvatarFollow } from './modules/avatarFollow';
 
 const menu = initMobileMenu();
 initSmoothScroll();
@@ -21,6 +22,7 @@ initHeroPills();
 initReveals();
 initCaseCursor();
 initBitesDrag();
+initAvatarFollow();
 
 // Case-study pages are still to come; keep the cards from jumping to the top in the meantime.
 document.querySelectorAll<HTMLAnchorElement>('[data-case][href="#"]').forEach((a) =>

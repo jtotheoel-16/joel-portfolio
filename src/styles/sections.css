@@ -31,6 +31,12 @@
   border-radius: 40px;
 }
 
+.site-header__face {
+  /* turned toward the cursor by avatarFollow.ts */
+  display: inline-flex;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
 .site-header__avatar {
   width: 30px;
   height: 39px;
