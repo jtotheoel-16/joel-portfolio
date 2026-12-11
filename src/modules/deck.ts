@@ -12,9 +12,12 @@ import { loaderDone } from './loader';
  *     [data-deck-current|total]  slide counter in the slide's bottom-left corner ("07/20")
  *     [data-deck-prev|next]      arrow buttons
  *     [data-deck-next-study]     link shown in place of "next" on the last slide
+ *     [data-deck-start]          "Start" button, shown on the cover (slide 1) in place of the arrows
+ *     [data-deck-close]          ✕ that returns to the cover (only visible in the mobile full-screen view)
  *     [data-deck-status]         visually hidden "Slide 3 of 17" for screen readers
  *
  * Navigation: ←/→ keys, the arrow buttons, or a horizontal swipe. Each slide has its own URL hash (#1, #2…).
+ * Past the cover, <html> gets .deck-full; on phones the CSS turns that into a full-screen view (no header).
  *
  * Transitions: slides cross-fade, except when two neighbours share a background (same data-theme and the
  * same glows, or the same data-bg value). Then the background stays put and only the text swaps.
@@ -29,6 +32,8 @@ export function initDeck(root: HTMLElement): void {
   const status = root.querySelector<HTMLElement>('[data-deck-status]');
   const current = root.querySelector<HTMLElement>('[data-deck-current]');
   const total = root.querySelector<HTMLElement>('[data-deck-total]');
+  const start = root.querySelector<HTMLButtonElement>('[data-deck-start]');
+  const close = root.querySelector<HTMLButtonElement>('[data-deck-close]');
   const last = slides.length - 1;
   let index = -1;
   let leaving: HTMLElement | null = null;
@@ -89,11 +94,19 @@ export function initDeck(root: HTMLElement): void {
 
     root.dataset.theme = slides[i].dataset.theme ?? 'light';
     root.classList.toggle('is-first', i === 0);
-    if (prev) prev.disabled = i === 0;
+    if (start) start.hidden = i !== 0;
+    if (prev) {
+      prev.disabled = i === 0;
+      prev.hidden = i === 0 && !!start;
+    }
     if (next) {
       next.disabled = i === last;
-      next.hidden = i === last && !!nextStudy;
+      next.hidden = (i === last && !!nextStudy) || (i === 0 && !!start);
     }
+    // Entering the full-screen view (phones): start it from the top of the page.
+    const wasFull = document.documentElement.classList.contains('deck-full');
+    document.documentElement.classList.toggle('deck-full', i !== 0);
+    if (i !== 0 && !wasFull && from >= 0) window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
     if (nextStudy) nextStudy.hidden = i !== last;
     if (status) status.textContent = `Slide ${i + 1} of ${slides.length}`;
     if (current) current.textContent = pad(i + 1);
@@ -103,6 +116,14 @@ export function initDeck(root: HTMLElement): void {
   }
 
   prev?.addEventListener('click', () => go(index - 1));
+  start?.addEventListener('click', () => {
+    go(1);
+    next?.focus({ preventScroll: true }); // the Start button just hid itself; keep keyboard focus in the deck
+  });
+  close?.addEventListener('click', () => {
+    go(0);
+    start?.focus({ preventScroll: true });
+  });
   next?.addEventListener('click', () => go(index + 1));
 
   document.addEventListener('keydown', (e) => {

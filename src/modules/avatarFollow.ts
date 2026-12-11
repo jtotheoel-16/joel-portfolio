@@ -1,7 +1,7 @@
 import { hasFinePointer, prefersReducedMotion } from './motion';
 
 /**
- * The nav memoji turns subtly toward the cursor, as if looking at it.
+ * The nav memoji turns toward the cursor, as if looking at it.
  * The transform lives on the [data-avatar-follow] wrapper so the image's own hover tilt still layers on top.
  * Mouse/trackpad only; reduced-motion visitors get a still face.
  */
@@ -9,11 +9,11 @@ export function initAvatarFollow(): void {
   const face = document.querySelector<HTMLElement>('[data-avatar-follow]');
   if (!face || !hasFinePointer() || prefersReducedMotion()) return;
 
-  const MAX_Y = 14; // turn left/right (deg)
-  const MAX_X = 10; // look up/down (deg)
-  const MAX_Z = 4; // head tilt (deg)
-  const MAX_T = 1.5; // drift (px)
-  const EASE = 0.1;
+  const MAX_Y = 24; // turn left/right (deg)
+  const MAX_X = 16; // look up/down (deg)
+  const MAX_Z = 7; // head tilt (deg)
+  const MAX_T = 3; // drift (px)
+  const EASE = 0.12;
 
   let nx = 0, ny = 0; // current, -1…1
   let tx = 0, ty = 0; // target

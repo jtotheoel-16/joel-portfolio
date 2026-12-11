@@ -278,6 +278,21 @@ html.anim:not(.is-loading) .case-study .site-footer {
   opacity: 0.2;
   cursor: default;
 }
+/* "Start" on the cover (Figma 767:84): a pill with a play triangle, in the arrows' place. */
+.deck__btn--start {
+  gap: max(6px, calc(var(--u) * 6));
+  border-radius: 1000px;
+  font-weight: 500;
+  font-size: max(14px, calc(var(--u) * 16));
+  line-height: 1.5;
+}
+.deck__btn--start svg {
+  width: max(9px, calc(var(--u) * 10));
+}
+/* ✕ back to the cover: only shown in the mobile full-screen view. */
+.deck__close {
+  display: none;
+}
 /* "Next study" on the last slide: a filled, more prominent call to action. */
 .deck__btn--next-study,
 .deck[data-theme='dark'] .deck__btn--next-study {
@@ -778,6 +793,96 @@ html.anim:not(.is-loading) .case-study .site-footer {
   }
   .deck__btn svg {
     width: 20px;
+  }
+  .deck__btn--start {
+    gap: 6px;
+    padding: 0 16px;
+    border-radius: 1000px;
+    font-size: 16px;
+  }
+  .deck__btn--start svg {
+    width: 10px;
+  }
+
+  /* ---- Full-screen view (Figma 2079:104): everything past the cover ----
+     The header goes, the slide fills the card down to the footer, and the controls become one
+     full-width row: counter pill, then ← | → joined into a single bar. A ✕ returns to the cover. */
+  .deck-full .site-header {
+    display: none;
+  }
+  .deck-full .card {
+    padding-top: var(--card-pad);
+  }
+  .deck-full main {
+    margin-top: 0;
+  }
+  .deck-full .site-footer {
+    margin-top: 24px;
+  }
+  .deck-full .deck__slides {
+    /* page 12 + card 16 above; footer gap 24 + footer 74 + card 16 + page 12 below = 154 */
+    height: max(400px, calc(100svh - 154px - env(safe-area-inset-bottom, 0px)));
+  }
+  .deck-full .deck__stage {
+    border-radius: 24px;
+  }
+  .deck-full .deck__close {
+    position: absolute;
+    z-index: 3;
+    top: 2px;
+    right: 2px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    color: #000;
+    opacity: 0.8;
+    transition:
+      opacity 0.25s ease,
+      color 0.35s ease;
+  }
+  .deck-full .deck[data-theme='dark'] .deck__close {
+    color: #fff;
+  }
+  .deck-full .deck__close:active {
+    opacity: 1;
+  }
+  .deck-full .deck__count {
+    justify-content: center;
+    width: 72px;
+    left: 10px;
+    bottom: 10px;
+    height: 40px;
+    padding: 0 16px;
+    border-radius: 24px;
+    font-size: 14px;
+    line-height: 14px;
+  }
+  .deck-full .deck__nav {
+    /* fills the row to the right of the counter (10 + 72px wide + 8px gap) */
+    left: 90px;
+    right: 10px;
+    bottom: 10px;
+    transform: none;
+    gap: 0;
+  }
+  .deck-full .deck__btn {
+    flex: 1 1 0;
+    min-width: 0;
+    border-radius: 0;
+  }
+  .deck-full .deck__btn[data-deck-prev] {
+    margin-right: -2px;
+    border-radius: 24px 0 0 24px;
+  }
+  .deck-full .deck__btn[data-deck-next],
+  .deck-full .deck__btn--next-study {
+    border-radius: 0 24px 24px 0;
+  }
+  .deck-full .deck__btn:hover:not(:disabled),
+  .deck-full .deck__btn:active:not(:disabled) {
+    transform: none;
   }
 
   /* Title */
