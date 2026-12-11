@@ -234,7 +234,7 @@ html.anim:not(.is-loading) .case-study .site-footer {
   bottom: calc(var(--u) * 10);
   transform: translateX(-50%);
   display: flex;
-  gap: max(6px, calc(var(--u) * 8));
+  gap: 0; /* ← | → joined into one bar (Figma 1942:117) */
   color: #000;
   transition: color 0.35s ease;
 }
@@ -246,11 +246,11 @@ html.anim:not(.is-loading) .case-study .site-footer {
   align-items: center;
   justify-content: center;
   gap: calc(var(--u) * 10);
-  min-width: max(44px, calc(var(--u) * 56));
+  min-width: max(56px, calc(var(--u) * 72));
   height: max(32px, calc(var(--u) * 40));
   padding: 0 max(10px, calc(var(--u) * 16));
   border: 2px solid currentColor;
-  border-radius: max(6px, calc(var(--u) * 8));
+  border-radius: 0;
   color: inherit;
   font-weight: 350;
   font-size: max(14px, calc(var(--u) * 18));
@@ -259,8 +259,16 @@ html.anim:not(.is-loading) .case-study .site-footer {
   opacity: 0.8;
   transition:
     opacity 0.25s ease,
-    transform 0.4s var(--ease-spring),
     background-color 0.25s ease;
+}
+/* Joined bar: the halves overlap by the border width, and only the outer ends are round. */
+.deck__btn[data-deck-prev] {
+  margin-right: -2px;
+  border-radius: 999px 0 0 999px;
+}
+.deck__btn[data-deck-next],
+.deck__btn--next-study {
+  border-radius: 0 999px 999px 0;
 }
 .deck__btn svg {
   width: max(16px, calc(var(--u) * 20));
@@ -269,10 +277,6 @@ html.anim:not(.is-loading) .case-study .site-footer {
 }
 .deck__btn:hover:not(:disabled) {
   opacity: 1;
-  transform: translateY(-1px);
-}
-.deck__btn:active:not(:disabled) {
-  transform: scale(0.96);
 }
 .deck__btn:disabled {
   opacity: 0.2;
@@ -803,6 +807,10 @@ html.anim:not(.is-loading) .case-study .site-footer {
   .deck__btn--start svg {
     width: 10px;
   }
+  /* "Next study" → "Next": the long label doesn't fit half the bar */
+  .deck__btn-extra {
+    display: none;
+  }
 
   /* ---- Full-screen view (Figma 2079:104): everything past the cover ----
      The header goes, the slide fills the card down to the footer, and the controls become one
@@ -868,19 +876,6 @@ html.anim:not(.is-loading) .case-study .site-footer {
   .deck-full .deck__btn {
     flex: 1 1 0;
     min-width: 0;
-    border-radius: 0;
-  }
-  .deck-full .deck__btn[data-deck-prev] {
-    margin-right: -2px;
-    border-radius: 24px 0 0 24px;
-  }
-  .deck-full .deck__btn[data-deck-next],
-  .deck-full .deck__btn--next-study {
-    border-radius: 0 24px 24px 0;
-  }
-  .deck-full .deck__btn:hover:not(:disabled),
-  .deck-full .deck__btn:active:not(:disabled) {
-    transform: none;
   }
 
   /* Title */
