@@ -1,4 +1,5 @@
 import { loaderDone } from './loader';
+import { prefersReducedMotion } from './motion';
 
 /**
  * Slide deck for case studies.
@@ -62,9 +63,35 @@ export function initDeck(root: HTMLElement): void {
     return Number.isFinite(n) && n >= 1 && n <= slides.length ? n - 1 : 0;
   };
 
-  function go(target: number, { updateHash = true } = {}): void {
+  const mobile = window.matchMedia('(max-width: 767px)');
+  let switching = false;
+
+  type ViewTransitionDoc = Document & { startViewTransition?: (update: () => void) => { finished: Promise<void> } };
+
+  /**
+   * Go to a slide. On phones, crossing between the cover and the full-screen view (header hidden, taller
+   * slide) runs as a View Transition so the layout change morphs instead of jumping (CSS: ::view-transition-*).
+   * `then` runs once the new slide is in place (e.g. to move focus onto a button that was hidden).
+   */
+  function go(target: number, { updateHash = true, then }: { updateHash?: boolean; then?: () => void } = {}): void {
     const i = Math.max(0, Math.min(last, target));
-    if (i === index) return;
+    if (i === index || switching) return;
+    const doc = document as ViewTransitionDoc;
+    const crossing = index >= 0 && (i === 0) !== (index === 0);
+    if (crossing && mobile.matches && doc.startViewTransition && !prefersReducedMotion()) {
+      switching = true;
+      const vt = doc.startViewTransition(() => {
+        show(i, updateHash);
+        then?.();
+      });
+      vt.finished.finally(() => (switching = false));
+      return;
+    }
+    show(i, updateHash);
+    then?.();
+  }
+
+  function show(i: number, updateHash: boolean): void {
     const from = index;
     index = i;
     root.dataset.dir = i > from ? 'forward' : 'back';
@@ -117,12 +144,11 @@ export function initDeck(root: HTMLElement): void {
 
   prev?.addEventListener('click', () => go(index - 1));
   start?.addEventListener('click', () => {
-    go(1);
-    next?.focus({ preventScroll: true }); // the Start button just hid itself; keep keyboard focus in the deck
+    // The Start button hides itself; keep keyboard focus in the deck.
+    go(1, { then: () => next?.focus({ preventScroll: true }) });
   });
   close?.addEventListener('click', () => {
-    go(0);
-    start?.focus({ preventScroll: true });
+    go(0, { then: () => start?.focus({ preventScroll: true }) });
   });
   next?.addEventListener('click', () => go(index + 1));
 
@@ -167,7 +193,6 @@ export function initDeck(root: HTMLElement): void {
 
   // Phones: fit the full-screen slide to the visible screen (CSS reads --deck-vh). visualViewport leaves out
   // the browser's toolbars, so the arrows stay above them; the footer falls below the fold.
-  const mobile = window.matchMedia('(max-width: 767px)');
   let lastVh = 0;
   let vhFrame = 0;
   const measureVh = () => {

@@ -1150,3 +1150,49 @@ html.anim:not(.is-loading) .case-study .site-footer {
     transform: none !important;
   }
 }
+
+/* ---------- Cover ⇄ full-screen view (phones) ----------
+   deck.ts runs this switch as a View Transition: the header lifts away, the slide card grows to
+   fill the screen (its old and new looks cross-fading inside it) and the footer glides down. */
+.case-study .site-header {
+  view-transition-name: deck-header;
+}
+.case-study .deck__stage {
+  view-transition-name: deck-stage;
+}
+.case-study .site-footer {
+  view-transition-name: deck-footer;
+}
+::view-transition-group(*) {
+  animation-duration: 0.55s;
+  animation-timing-function: var(--ease-liquid);
+}
+/* Snapshots keep their natural size, pinned to the top; the clipped card edge grows, nothing stretches. */
+::view-transition-group(deck-stage) {
+  overflow: clip;
+  border-radius: 24px;
+}
+::view-transition-old(deck-stage) {
+  animation: 0.2s ease both deck-vt-fade-out;
+}
+::view-transition-new(deck-stage) {
+  animation: 0.3s ease 0.06s both deck-vt-fade-in;
+}
+::view-transition-old(deck-header) {
+  animation: 0.4s var(--ease-liquid) both deck-vt-lift-out;
+}
+::view-transition-new(deck-header) {
+  animation: 0.45s var(--ease-liquid) 0.1s both deck-vt-lift-in;
+}
+@keyframes deck-vt-fade-out {
+  to { opacity: 0; }
+}
+@keyframes deck-vt-fade-in {
+  from { opacity: 0; }
+}
+@keyframes deck-vt-lift-out {
+  to { opacity: 0; transform: translateY(-24px); }
+}
+@keyframes deck-vt-lift-in {
+  from { opacity: 0; transform: translateY(-24px); }
+}
