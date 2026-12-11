@@ -9,17 +9,19 @@ export function initAvatarFollow(): void {
   const face = document.querySelector<HTMLElement>('[data-avatar-follow]');
   if (!face || !hasFinePointer() || prefersReducedMotion()) return;
 
-  const MAX_Y = 24; // turn left/right (deg)
-  const MAX_X = 16; // look up/down (deg)
-  const MAX_Z = 7; // head tilt (deg)
-  const MAX_T = 3; // drift (px)
-  const EASE = 0.12;
+  const MAX_Y = 30; // turn left/right (deg)
+  const MAX_X = 20; // look up/down (deg)
+  const MAX_Z = 9; // head tilt (deg)
+  const MAX_T = 4; // drift (px)
+  const EASE = 0.14;
+  const CURVE = 0.6; // <1 = front-loaded: small cursor moves still turn the head visibly
 
   let nx = 0, ny = 0; // current, -1…1
   let tx = 0, ty = 0; // target
   let raf = 0;
 
   const clamp = (v: number) => Math.max(-1, Math.min(1, v));
+  const shape = (v: number) => Math.sign(v) * Math.abs(clamp(v)) ** CURVE;
 
   const render = () => {
     face.style.transform =
@@ -54,8 +56,8 @@ export function initAvatarFollow(): void {
       // turn happens at whichever edge the cursor heads for, left as much as right.
       const dx = e.clientX - cx;
       const dy = e.clientY - cy;
-      tx = clamp(dx / Math.max(60, dx < 0 ? cx : window.innerWidth - cx));
-      ty = clamp(dy / Math.max(60, dy < 0 ? cy : window.innerHeight - cy));
+      tx = shape(dx / Math.max(60, dx < 0 ? cx : window.innerWidth - cx));
+      ty = shape(dy / Math.max(60, dy < 0 ? cy : window.innerHeight - cy));
       kick();
     },
     { passive: true },
