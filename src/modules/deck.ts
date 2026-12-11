@@ -165,6 +165,27 @@ export function initDeck(root: HTMLElement): void {
     if (location.hash !== `#${i + 1}`) history.replaceState(null, '', `#${i + 1}`); // tidy unknown hashes
   });
 
+  // Phones: fit the full-screen slide to the visible screen (CSS reads --deck-vh). visualViewport leaves out
+  // the browser's toolbars, so the arrows stay above them; the footer falls below the fold.
+  const mobile = window.matchMedia('(max-width: 767px)');
+  let lastVh = 0;
+  let vhFrame = 0;
+  const measureVh = () => {
+    vhFrame = 0;
+    if (!mobile.matches) return;
+    const h = Math.round(window.visualViewport?.height ?? window.innerHeight);
+    if (Math.abs(h - lastVh) < 2) return;
+    lastVh = h;
+    document.documentElement.style.setProperty('--deck-vh', `${h}px`);
+  };
+  const queueVh = () => {
+    if (!vhFrame) vhFrame = requestAnimationFrame(measureVh);
+  };
+  measureVh();
+  (window.visualViewport ?? window).addEventListener('resize', queueVh);
+  window.addEventListener('orientationchange', queueVh);
+  mobile.addEventListener('change', queueVh);
+
   // First paint: show the linked slide without sliding in from the side…
   root.classList.add('no-anim');
   go(fromHash(), { updateHash: location.hash !== '' });

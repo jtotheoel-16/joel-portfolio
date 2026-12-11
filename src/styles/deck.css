@@ -816,12 +816,10 @@ html.anim:not(.is-loading) .case-study .site-footer {
   .deck-full main {
     margin-top: 0;
   }
-  .deck-full .site-footer {
-    margin-top: 24px;
-  }
   .deck-full .deck__slides {
-    /* page 12 + card 16 above; footer gap 24 + footer 74 + card 16 + page 12 below = 154 */
-    height: max(400px, calc(100svh - 154px - env(safe-area-inset-bottom, 0px)));
+    /* Fills the visible screen (--deck-vh, measured live in deck.ts) less page 12 + card 16 above and
+       below; the footer falls below the fold. */
+    height: max(400px, calc(var(--deck-vh, 100svh) - 56px));
   }
   .deck-full .deck__stage {
     border-radius: 24px;
