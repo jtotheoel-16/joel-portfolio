@@ -9,7 +9,7 @@
      slide--title      read-time pill, big title, intro line, Team/Year/Role
      slide--statement  optional .slide__eyebrow + one or more .slide__text paragraphs
      slide--cards      three .card-item cards (add slide--cards-features for a "Features" list)
-     slide--logo       a centered logo image (+ optional .slide__caption)
+     slide--logo       optional .slide__kicker + a centered logo image (+ optional .slide__caption)
      slide--equation   A + B = C diagram with captions and numbered labels
      slide--identity   gradients, type specimen and color swatches
      slide--cta        one big outlined link button
@@ -425,6 +425,14 @@ html.anim:not(.is-loading) .case-study .site-footer {
 /* ---- Logo ---- */
 .slide--logo .slide__inner {
   gap: calc(var(--u) * 40);
+}
+.slide__kicker {
+  font-family: var(--f-serif); /* Perfectly Nineties (italic face) */
+  font-weight: 400;
+  font-size: calc(var(--u) * 28);
+  line-height: calc(var(--u) * 24);
+  text-align: center;
+  color: #f9faee;
 }
 .slide__logo--wordmark {
   width: calc(var(--u) * 632);
@@ -961,6 +969,10 @@ html.anim:not(.is-loading) .case-study .site-footer {
   /* Logo */
   .slide--logo .slide__inner {
     gap: 24px;
+  }
+  .slide__kicker {
+    font-size: 20px;
+    line-height: 20px;
   }
   .slide__logo--wordmark {
     width: 82%;
