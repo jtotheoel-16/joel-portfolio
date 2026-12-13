@@ -13,8 +13,15 @@
      slide--equation   A + B = C diagram with captions and numbered labels
      slide--identity   gradients, type specimen and color swatches
      slide--cta        one big outlined link button
-     slide--closing    a large sign-off word
+     slide--closing    a large sign-off word (add slide__closing--serif for Perfectly Nineties)
+     slide--steps      optional .slide__heading + a row of three white .step cards, each with a
+                       .step__num or .step__tag chip, a .step__title and a .step__body
+                       (add slide--steps-story for the narrow storyboard cards + .ugc tab stack)
+     slide--media      .slide__aside text + one .media image in the middle of a 3-column grid
+                       (.media--phone for a device mock: no crop, no rounding)
    Themes (data-theme on the slide): dark · light · title
+   Per-study colours (on <html>): --page-bg, --accent; optional --slide-light (light slide bg),
+   --title-bg (cover gradient), --glow (glow colour, defaults to --accent), --chip (step chips).
    Decoration: <span class="glow" style="--gx: 590; --gy: -36"> puts an accent glow centered at that
    Figma coordinate (inside the slide's 1180×629 content box).
    Consecutive slides with the same theme and glows keep their background still; only the text changes.
@@ -78,11 +85,11 @@
   color: #fff;
 }
 .slide[data-theme='light'] {
-  background: #f9faee;
+  background: var(--slide-light, #f9faee);
   color: #000;
 }
 .slide[data-theme='title'] {
-  background: linear-gradient(165deg, #f9faee 16.949%, var(--page-bg) 83.871%);
+  background: var(--title-bg, linear-gradient(165deg, #f9faee 16.949%, var(--page-bg) 83.871%));
   color: #000;
 }
 
@@ -188,10 +195,10 @@ html.anim:not(.is-loading) .case-study .site-footer {
   /* Approximates Figma's 484px accent circle with a 170px Gaussian blur, without a costly CSS blur. */
   background: radial-gradient(
     closest-side,
-    color-mix(in srgb, var(--accent) 85%, transparent) 0%,
-    color-mix(in srgb, var(--accent) 70%, transparent) 20%,
-    color-mix(in srgb, var(--accent) 35%, transparent) 45%,
-    color-mix(in srgb, var(--accent) 8%, transparent) 72%,
+    color-mix(in srgb, var(--glow, var(--accent)) 85%, transparent) 0%,
+    color-mix(in srgb, var(--glow, var(--accent)) 70%, transparent) 20%,
+    color-mix(in srgb, var(--glow, var(--accent)) 35%, transparent) 45%,
+    color-mix(in srgb, var(--glow, var(--accent)) 8%, transparent) 72%,
     transparent 100%
   );
 }
@@ -745,6 +752,151 @@ html.anim:not(.is-loading) .case-study .site-footer {
   font-size: calc(var(--u) * 200);
   line-height: 0.8; /* 160px line at 200px, as in Figma */
 }
+.slide__closing--serif {
+  font-family: var(--f-serif);
+  font-size: calc(var(--u) * 240);
+  line-height: 1;
+}
+
+/* ---- Steps: a row of white cards with a numbered/tag chip, title and body ---- */
+.slide--steps .slide__inner {
+  align-items: stretch;
+  gap: calc(var(--u) * 40);
+  text-align: left;
+}
+.slide__heading {
+  font-weight: 350;
+  font-size: calc(var(--u) * 24);
+  line-height: calc(var(--u) * 24);
+  color: #1e1e1e;
+}
+.steps {
+  display: flex;
+  align-items: flex-start;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  gap: calc(var(--u) * 40);
+}
+.step {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: calc(var(--u) * 10);
+  height: calc(var(--u) * 420);
+  padding: calc(var(--u) * 40);
+  background: #fff;
+  border-radius: calc(var(--u) * 64);
+  color: #000;
+}
+.step__num,
+.step__tag {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  background: var(--chip, color-mix(in srgb, var(--accent) 25%, #fff));
+  font-weight: 700;
+  font-size: calc(var(--u) * 15);
+  line-height: 1;
+}
+.step__num {
+  width: calc(var(--u) * 48);
+  height: calc(var(--u) * 48);
+  border-radius: 50%;
+}
+.step__tag {
+  height: calc(var(--u) * 40);
+  padding: 0 calc(var(--u) * 16);
+  border-radius: calc(var(--u) * 24);
+  color: var(--accent);
+}
+.step__title {
+  font-weight: 700;
+  font-size: calc(var(--u) * 24);
+  line-height: calc(var(--u) * 28);
+}
+a.step__title {
+  text-decoration: underline;
+  text-decoration-thickness: from-font;
+  text-underline-position: from-font;
+}
+a.step__title:hover {
+  color: var(--accent);
+}
+.step__body {
+  font-weight: 350;
+  font-size: calc(var(--u) * 20);
+  line-height: calc(var(--u) * 28);
+}
+/* Storyboard: narrower cards; the last one overlaps a fanned stack of UGC tabs. */
+.slide--steps-story .steps {
+  gap: calc(var(--u) * 16);
+}
+.slide--steps-story .step {
+  flex: none;
+  width: calc(var(--u) * 280);
+  padding: calc(var(--u) * 40) calc(var(--u) * 24);
+  border-radius: calc(var(--u) * 40);
+}
+.story-last {
+  display: flex;
+  align-items: center;
+  isolation: isolate;
+  width: calc(var(--u) * 513);
+}
+.story-last .step {
+  position: relative;
+  z-index: 5;
+  margin-right: calc(var(--u) * -40);
+}
+.ugc {
+  display: flex;
+  flex: 1 1 0;
+  min-width: 0;
+  isolation: isolate;
+}
+.ugc span {
+  flex: 1 1 0;
+  min-width: 0;
+  height: calc(var(--u) * 420);
+  margin-right: calc(var(--u) * -24);
+  border-radius: 0 calc(var(--u) * 24) calc(var(--u) * 24) 0;
+}
+.ugc span:nth-child(1) { z-index: 4; background: #f6dca7; }
+.ugc span:nth-child(2) { z-index: 3; background: #fce6bb; }
+.ugc span:nth-child(3) { z-index: 2; background: #ffeecc; }
+.ugc span:nth-child(4) { z-index: 1; background: #fff3db; margin-right: 0; }
+
+/* ---- Media: text in the first column, an image centred in the second ---- */
+.slide--media .slide__inner {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: calc(var(--u) * 64);
+  align-items: center;
+  text-align: left;
+}
+.media {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+  min-height: 0;
+}
+.media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: calc(var(--u) * 40);
+}
+.media--phone img {
+  width: auto;
+  max-width: none;
+  object-fit: contain;
+  border-radius: 0;
+}
 
 /* =========================================================
    Mobile
@@ -888,7 +1040,7 @@ html.anim:not(.is-loading) .case-study .site-footer {
 
   /* Title */
   .slide[data-theme='title'] {
-    background: linear-gradient(140deg, #f9faee 16.949%, var(--page-bg) 83.871%);
+    background: var(--title-bg, linear-gradient(140deg, #f9faee 16.949%, var(--page-bg) 83.871%));
   }
   .slide--title .slide__inner {
     gap: 24px;
@@ -1147,6 +1299,89 @@ html.anim:not(.is-loading) .case-study .site-footer {
   }
   .slide__closing {
     font-size: 90px;
+  }
+  .slide__closing--serif {
+    font-size: 96px;
+  }
+
+  /* Steps: cards stack as compact rows; the UGC stack is decoration, so it goes */
+  .slide--steps .slide__inner {
+    gap: 14px;
+  }
+  .slide__heading {
+    font-size: 18px;
+    line-height: 24px;
+  }
+  .steps,
+  .slide--steps-story .steps {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+  .step,
+  .slide--steps-story .step {
+    flex: none;
+    width: auto;
+    height: auto;
+    gap: 6px;
+    padding: 16px 18px;
+    border-radius: 24px;
+  }
+  .story-last {
+    display: block;
+    width: auto;
+  }
+  .story-last .step {
+    margin-right: 0;
+  }
+  .ugc {
+    display: none;
+  }
+  .step__num {
+    width: 30px;
+    height: 30px;
+    font-size: 12px;
+  }
+  .step__tag {
+    height: 26px;
+    padding: 0 12px;
+    border-radius: 16px;
+    font-size: 12px;
+  }
+  .step__title {
+    font-size: 17px;
+    line-height: 22px;
+  }
+  .step__body {
+    font-size: 14px;
+    line-height: 20px;
+  }
+
+  /* Media: text above, image fills the rest of the slide */
+  .slide--media .slide__inner {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 20px;
+  }
+  .slide--media .slide__aside {
+    align-self: auto;
+    text-align: center;
+  }
+  .media {
+    flex: 1 1 0;
+    width: 100%;
+  }
+  /* Fit inside the space left under the text without cropping: max sizes keep the image's ratio. */
+  .media img {
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    max-height: 100%;
+    border-radius: 24px;
+  }
+  .media--phone img {
+    border-radius: 0;
   }
 }
 

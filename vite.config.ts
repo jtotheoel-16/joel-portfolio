@@ -38,6 +38,7 @@ export default defineConfig({
       input: {
         main: resolve(root, 'index.html'),
         tattle: resolve(root, 'work/tattle/index.html'),
+        videoHighlights: resolve(root, 'work/video-highlights/index.html'),
       },
     },
   },

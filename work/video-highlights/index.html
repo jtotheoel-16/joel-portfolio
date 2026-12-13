@@ -1,0 +1,260 @@
+<!doctype html>
+<!--
+  Case study template.
+  To make a new study: copy this folder, change the two colors on <html> (--page-bg around the card,
+  --accent for eyebrows, highlights and glows), then edit the slides below. Each <article
+  class="slide"> is one slide; its layout class (slide--statement, slide--cards, …) is documented in
+  src/styles/deck.css. Finally add the page to build.rollupOptions.input in vite.config.ts.
+-->
+<html
+  lang="en"
+  style="
+    --page-bg: #ffeecc;
+    --accent: #8f6d27;
+    --slide-light: #fcf6ed;
+    --glow: #ffeecc;
+    --chip: #fce7be;
+    --title-bg: linear-gradient(165deg, #ffeecc 16.949%, #fff7e8 83.871%);
+  "
+>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Video Highlights — Joel Kennedy</title>
+    <meta name="description" content="Video Highlights: turning real Yelp user generated content into engaging, storytelling-driven videos at scale, using AI. A case study by Joel Kennedy." />
+    <meta name="theme-color" content="#ffeecc" />
+    <link rel="icon" href="/images/avatar.webp" type="image/webp" />
+    <link rel="preload" href="/fonts/suisse-book.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/suisse-bold.woff2" as="font" type="font/woff2" crossorigin />
+    <script>
+      // Same as the home page: hide build-in elements before first paint only when we will animate them in.
+      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        document.documentElement.classList.add('anim');
+        // Page loader: only on the first page of a visit (per browser tab).
+        var seen = false;
+        try { seen = sessionStorage.getItem('jk-loader-seen') === '1'; } catch (e) {}
+        document.documentElement.classList.add(seen ? 'no-loader' : 'is-loading');
+      }
+    </script>
+    <link rel="preload" href="/images/loader/think.webp" as="image" type="image/webp" />
+    <link rel="preload" href="/images/loader/thumbs.webp" as="image" type="image/webp" />
+    <link rel="preload" href="/images/loader/wave.webp" as="image" type="image/webp" />
+    <script type="module" src="/src/case-study.ts"></script>
+  </head>
+  <body class="case-study">
+    <!-- @include partials/loader.html -->
+    <a class="skip-link" href="#deck">Skip to case study</a>
+
+    <div class="page" id="top">
+      <div class="card">
+        <!-- @include partials/header.html home="../../" root="../../" -->
+
+        <main id="main">
+          <section class="deck" id="deck" data-deck aria-roledescription="carousel" aria-label="Video Highlights case study">
+            <div class="deck__stage">
+            <div class="deck__slides" aria-live="polite">
+              <!-- 1 · Title -->
+              <article class="slide slide--title" data-slide data-theme="title" aria-roledescription="slide">
+                <div class="slide__inner">
+                  <p class="slide__pill" data-step>2-3 min read</p>
+                  <h1 class="slide__title" data-step>Video Highlights</h1>
+                  <p class="slide__intro" data-step>Turning real Yelp user generated content into engaging, storytelling-driven videos at scale, using&nbsp;AI.</p>
+                  <dl class="slide__details" data-step>
+                    <div><dt>Team</dt><dd>Yelp</dd></div>
+                    <div><dt>Year</dt><dd>2025</dd></div>
+                    <div><dt>Role</dt><dd>Lead Product Designer</dd></div>
+                  </dl>
+                </div>
+              </article>
+
+              <!-- 2 · Context -->
+              <article class="slide slide--statement" data-slide data-theme="light" aria-roledescription="slide">
+                <div class="slide__inner">
+                  <p class="slide__text" data-step>With the ubiquity of TikTok, Youtube, Instagram and other social channels, video is playing a central role in helping consumers discover great local businesses.</p>
+                </div>
+              </article>
+
+              <!-- 3 · The Problem -->
+              <article class="slide slide--statement" data-slide data-theme="light" aria-roledescription="slide">
+                <span class="glow" style="--gx: 799; --gy: 653" aria-hidden="true"></span>
+                <div class="slide__inner">
+                  <p class="slide__eyebrow" data-step>The Problem</p>
+                  <p class="slide__text" data-step>But a lack of video content on Yelp means users are missing <br class="d-only" />this engaging, storytelling-driven format of discovery.</p>
+                </div>
+              </article>
+
+              <!-- 4 · The Insight -->
+              <article class="slide slide--statement" data-slide data-theme="light" aria-roledescription="slide">
+                <span class="glow" style="--gx: 417; --gy: 135" aria-hidden="true"></span>
+                <div class="slide__inner">
+                  <p class="slide__eyebrow" data-step>The Insight</p>
+                  <p class="slide__text" data-step>Yelp has a library of authentic UGC. Could we leverage that to fill the gap in video?</p>
+                </div>
+              </article>
+
+              <!-- 5 · Approach -->
+              <article class="slide slide--statement" data-slide data-theme="light" aria-roledescription="slide">
+                <div class="slide__inner">
+                  <p class="slide__text" data-step>First we reverse engineered successful social video content and came up with guiding principles.</p>
+                </div>
+              </article>
+
+              <!-- 6 · Guiding principles -->
+              <article class="slide slide--steps" data-slide data-theme="light" aria-roledescription="slide">
+                <div class="slide__inner">
+                  <ol class="steps" data-build="row">
+                    <li class="step" data-step>
+                      <span class="step__num">01</span>
+                      <p class="step__title">Keep it human</p>
+                      <p class="step__body">Use only real user generated content and keep the script authentic to the user’s voice</p>
+                    </li>
+                    <li class="step" data-step>
+                      <span class="step__num">02</span>
+                      <p class="step__title">Tease user interest</p>
+                      <p class="step__body">Lead with an engaging hook in the first 5 seconds of a video to pique interest</p>
+                    </li>
+                    <li class="step" data-step>
+                      <span class="step__num">03</span>
+                      <p class="step__title">Visual-first</p>
+                      <p class="step__body">Place emphasis on visuals - don’t rely on users having their sound on</p>
+                    </li>
+                  </ol>
+                </div>
+              </article>
+
+              <!-- 7 · Storyboard template -->
+              <article class="slide slide--steps slide--steps-story" data-slide data-theme="light" aria-roledescription="slide">
+                <div class="slide__inner">
+                  <p class="slide__heading" data-step>Storyboard template</p>
+                  <ol class="steps" data-build="row">
+                    <li class="step" data-step>
+                      <span class="step__num">01</span>
+                      <p class="step__title">Content <br class="d-only" />Hook</p>
+                      <p class="step__body">Present a compelling narrative hook to pique user curiosity</p>
+                    </li>
+                    <li class="step" data-step>
+                      <span class="step__num">02</span>
+                      <p class="step__title">Establish Business</p>
+                      <p class="step__body">Name the business featured</p>
+                    </li>
+                    <li class="story-last" data-step>
+                      <div class="step">
+                        <span class="step__num">03</span>
+                        <p class="step__title">Bring in User Voice</p>
+                        <p class="step__body">Leverage authentic visual and written UGC to drive the story</p>
+                      </div>
+                      <div class="ugc" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+                    </li>
+                  </ol>
+                </div>
+              </article>
+
+              <!-- 8 · System -->
+              <article class="slide slide--statement" data-slide data-theme="light" aria-roledescription="slide">
+                <div class="slide__inner">
+                  <p class="slide__text" data-step>Then we applied these guidelines to create a system, powered by AI, to generate videos at scale.</p>
+                </div>
+              </article>
+
+              <!-- 9 · Scripts (still for now; swap for a looping <video> with this as its poster) -->
+              <article class="slide slide--media" data-slide data-theme="light" aria-roledescription="slide">
+                <div class="slide__inner">
+                  <p class="slide__aside" data-step>We generated video scripts end-to-end using custom prompt pipelines, structured story templates, and real user review insights.</p>
+                  <div class="media" data-step>
+                    <img src="/images/work/video-highlights/steak.webp" alt="Frame from a generated video: sliced, charred steak with rosemary on a copper platter" width="351" height="629" loading="lazy" decoding="async" />
+                  </div>
+                </div>
+              </article>
+
+              <!-- 10 · Formats (still for now; swap for a looping <video> with this as its poster) -->
+              <article class="slide slide--media" data-slide data-theme="light" aria-roledescription="slide">
+                <div class="slide__inner">
+                  <p class="slide__aside" data-step>We scaled these to a variety of formats from single-spot highlights to multi-business itineraries.</p>
+                  <div class="media" data-step>
+                    <img src="/images/work/video-highlights/itinerary.webp" alt="Frame from an itinerary video: sunset over Los Angeles titled “The perfect treat yo’self day in LA”" width="351" height="629" loading="lazy" decoding="async" />
+                  </div>
+                </div>
+              </article>
+
+              <!-- 11 · Home feed -->
+              <article class="slide slide--media" data-slide data-theme="light" aria-roledescription="slide">
+                <div class="slide__inner">
+                  <p class="slide__aside" data-step>Videos surfaced on the home feed to help users discover great new local businesses through eye-catching visuals.</p>
+                  <div class="media media--phone" data-step>
+                    <img src="/images/work/video-highlights/home-feed.webp" alt="Yelp app playing a full-screen video of scallops from Birdies by Chef Kevin Lee" width="846" height="1764" loading="lazy" decoding="async" />
+                  </div>
+                </div>
+              </article>
+
+              <!-- 12 · Business pages -->
+              <article class="slide slide--media" data-slide data-theme="light" aria-roledescription="slide">
+                <div class="slide__inner">
+                  <p class="slide__aside" data-step>They also surfaced on business pages to help give users a storytelling-driven summary.</p>
+                  <div class="media media--phone" data-step>
+                    <img src="/images/work/video-highlights/biz-page.webp" alt="Yelp business page for Birdies by Chef Kevin Lee with a new Highlights video card" width="1080" height="1764" loading="lazy" decoding="async" />
+                  </div>
+                </div>
+              </article>
+
+              <!-- 13 · The Impact -->
+              <article class="slide slide--steps" data-slide data-theme="light" aria-roledescription="slide">
+                <div class="slide__inner">
+                  <h2 class="slide__heading" data-step>The Impact</h2>
+                  <ul class="steps" data-build="row">
+                    <li class="step" data-step>
+                      <span class="step__tag">Engagement</span>
+                      <p class="step__title">Second best performing content type on home</p>
+                      <p class="step__body">Based on view thru rate and watch time</p>
+                    </li>
+                    <li class="step" data-step>
+                      <span class="step__tag">Scale</span>
+                      <p class="step__title">Generated over 40,000 videos</p>
+                      <p class="step__body">Our system created a catalog of 40,000 unique pieces of video content</p>
+                    </li>
+                    <li class="step" data-step>
+                      <span class="step__tag">Press</span>
+                      <a class="step__title" href="https://www.theverge.com/news/714944/yelp-ai-stitched-videos" target="_blank" rel="noopener noreferrer">Launch picked up by The Verge</a>
+                      <p class="step__body">Full feature picked up by The Verge detailing the launch of AI videos in major metros.</p>
+                    </li>
+                  </ul>
+                </div>
+              </article>
+
+              <!-- 14 · Closing -->
+              <article class="slide slide--closing" data-slide data-theme="light" aria-roledescription="slide">
+                <div class="slide__inner">
+                  <p class="slide__closing slide__closing--serif" data-step>Cheers</p>
+                </div>
+              </article>
+            </div>
+
+            <p class="deck__count" aria-hidden="true"><span data-deck-current>01</span>/<span data-deck-total>14</span></p>
+            <button class="deck__close" type="button" data-deck-close aria-label="Close case study">
+              <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M1.5 1.5l13 13M14.5 1.5l-13 13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            </button>
+            <nav class="deck__nav" aria-label="Slides">
+              <button class="deck__btn deck__btn--start" type="button" data-deck-start>
+                Start
+                <svg width="10" height="12" viewBox="0 0 10 12" aria-hidden="true"><path fill="currentColor" d="M1.6 0.4 9.3 5.2a.95.95 0 0 1 0 1.6L1.6 11.6A1 1 0 0 1 0 10.8V1.2A1 1 0 0 1 1.6 0.4Z"/></svg>
+              </button>
+              <button class="deck__btn" type="button" data-deck-prev aria-label="Previous slide">
+                <svg width="20" height="16" viewBox="16.99 12.63 22.01 14.74" aria-hidden="true"><path fill="currentColor" d="M38 20L38 19L18 19L18 20L18 21L38 21L38 20ZM17.2929 19.2929C16.9024 19.6834 16.9024 20.3166 17.2929 20.7071L23.6569 27.0711C24.0474 27.4616 24.6805 27.4616 25.0711 27.0711C25.4616 26.6805 25.4616 26.0474 25.0711 25.6569L19.4142 20L25.0711 14.3431C25.4616 13.9526 25.4616 13.3195 25.0711 12.9289C24.6805 12.5384 24.0474 12.5384 23.6569 12.9289L17.2929 19.2929Z"/></svg>
+              </button>
+              <button class="deck__btn" type="button" data-deck-next aria-label="Next slide">
+                <svg width="20" height="16" viewBox="17 12.63 22.01 14.74" aria-hidden="true"><path fill="currentColor" d="M18 20V21H38V20V19H18V20ZM38.7071 20.7071C39.0976 20.3166 39.0976 19.6834 38.7071 19.2929L32.3431 12.9289C31.9526 12.5384 31.3195 12.5384 30.9289 12.9289C30.5384 13.3195 30.5384 13.9526 30.9289 14.3431L36.5858 20L30.9289 25.6569C30.5384 26.0474 30.5384 26.6805 30.9289 27.0711C31.3195 27.4616 31.9526 27.4616 32.3431 27.0711L38.7071 20.7071Z"/></svg>
+              </button>
+              <a class="deck__btn deck__btn--next-study" href="../tattle/" data-deck-next-study aria-label="Next study" hidden>
+                <span>Next<span class="deck__btn-extra"> study</span></span>
+                <svg width="20" height="16" viewBox="17 12.63 22.01 14.74" aria-hidden="true"><path fill="currentColor" d="M18 20V21H38V20V19H18V20ZM38.7071 20.7071C39.0976 20.3166 39.0976 19.6834 38.7071 19.2929L32.3431 12.9289C31.9526 12.5384 31.3195 12.5384 30.9289 12.9289C30.5384 13.3195 30.5384 13.9526 30.9289 14.3431L36.5858 20L30.9289 25.6569C30.5384 26.0474 30.5384 26.6805 30.9289 27.0711C31.3195 27.4616 31.9526 27.4616 32.3431 27.0711L38.7071 20.7071Z"/></svg>
+              </a>
+              <p class="sr-only" data-deck-status></p>
+            </nav>
+            </div>
+          </section>
+        </main>
+
+        <!-- @include partials/footer.html footerAttrs="" -->
+      </div>
+    </div>
+  </body>
+</html>
