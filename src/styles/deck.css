@@ -300,11 +300,16 @@ html.anim:not(.is-loading) .case-study .site-footer {
 .deck__btn--start svg {
   width: max(9px, calc(var(--u) * 10));
 }
+/* The calls to action (Start, and Next on the last slide) are fully opaque; the arrows stay at 0.8. */
+.deck__btn--start,
+.deck__btn--next-study {
+  opacity: 1;
+}
 /* ✕ back to the cover: only shown in the mobile full-screen view. */
 .deck__close {
   display: none;
 }
-/* "Next study" on the last slide: a filled, more prominent call to action. */
+/* "Next" on the last slide: a filled, more prominent call to action. */
 .deck__btn--next-study,
 .deck[data-theme='dark'] .deck__btn--next-study {
   background: #000;
@@ -1013,10 +1018,6 @@ a.step__title:hover {
   }
   .deck__btn--start svg {
     width: 10px;
-  }
-  /* "Next study" → "Next": the long label doesn't fit half the bar */
-  .deck__btn-extra {
-    display: none;
   }
 
   /* ---- Full-screen view (Figma 2079:104): everything past the cover ----

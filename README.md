@@ -42,7 +42,7 @@ Each case study is a slide deck at `work/<name>/index.html`: `work/video-highlig
 3. Edit the slides. Each `<article class="slide …">` is one slide. Pick a layout class (`slide--statement`, `slide--cards`, `slide--steps`, `slide--media`, `slide--logo`, `slide--equation`, `slide--identity`, `slide--cta`, `slide--closing`) and a `data-theme` (`dark`, `light` or `title`). Mark the elements that should fade in with `data-step`.
 4. Put images in `public/images/work/<name>/` and clips in `public/video/<name>/` (muted MP4 + WebM, plus a first-frame poster). Wrap each clip in a `.media__player` with its play/pause and sound buttons (copy one from `work/video-highlights/`). A slide video plays only while its slide is showing and restarts on each visit. It starts muted, because browsers block autoplay with sound; once a visitor turns sound on, it stays on for the deck's other clips. With reduced motion, clips wait on their poster for the play button (`src/modules/deck.ts`). Files under `/video/` are cached for a week (`vercel.json`), so a replaced clip needs a new filename (for example `-v3`), or returning visitors keep the old one.
 5. Add the page to `build.rollupOptions.input` in `vite.config.ts`.
-6. Point the home page card at `./work/<name>/`, and set the "Next study" links (today: Video Highlights → Tattle → Video Highlights).
+6. Point the home page card at `./work/<name>/`, and set the "Next" links on each last slide (today: Video Highlights → Tattle → Video Highlights).
 
 ## Deploy
 
