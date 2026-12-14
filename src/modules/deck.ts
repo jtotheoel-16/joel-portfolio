@@ -91,6 +91,28 @@ export function initDeck(root: HTMLElement): void {
     then?.();
   }
 
+  // Slide videos (muted, looping) play only while their slide is showing, and start from the top
+  // each visit. With reduced motion they stay on their poster; a click/tap plays or pauses them.
+  const reduced = prefersReducedMotion();
+  const syncVideos = (slide: HTMLElement, active: boolean) => {
+    slide.querySelectorAll('video').forEach((video) => {
+      if (active && !reduced) {
+        video.play().catch(() => {});
+      } else if (!video.paused || video.currentTime > 0) {
+        video.pause();
+        if (!active) video.currentTime = 0;
+      }
+    });
+  };
+  if (reduced) {
+    root.querySelectorAll<HTMLVideoElement>('[data-slide] video').forEach((video) => {
+      video.addEventListener('click', () => {
+        if (video.paused) video.play().catch(() => {});
+        else video.pause();
+      });
+    });
+  }
+
   function show(i: number, updateHash: boolean): void {
     const from = index;
     index = i;
@@ -117,6 +139,7 @@ export function initDeck(root: HTMLElement): void {
       slide.classList.toggle('is-after', n > i);
       slide.inert = !active;
       slide.setAttribute('aria-hidden', String(!active));
+      syncVideos(slide, active);
     });
 
     root.dataset.theme = slides[i].dataset.theme ?? 'light';

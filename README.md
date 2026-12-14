@@ -40,9 +40,9 @@ Each case study is a slide deck at `work/<name>/index.html`: `work/video-highlig
 1. Copy `work/tattle/` to `work/<name>/`.
 2. On the `<html>` tag, set `--page-bg` (the color around the card) and `--accent` (eyebrows, highlights, glows). Optional: `--slide-light` (light slide background), `--title-bg` (cover gradient), `--glow` (glow color) and `--chip` (step chips). `work/video-highlights/` sets all of them.
 3. Edit the slides. Each `<article class="slide …">` is one slide. Pick a layout class (`slide--statement`, `slide--cards`, `slide--steps`, `slide--media`, `slide--logo`, `slide--equation`, `slide--identity`, `slide--cta`, `slide--closing`) and a `data-theme` (`dark`, `light` or `title`). Mark the elements that should fade in with `data-step`.
-4. Put images in `public/images/work/<name>/`.
+4. Put images in `public/images/work/<name>/` and clips in `public/video/<name>/` (muted MP4 + WebM, plus a first-frame poster). A `<video>` on a slide plays only while that slide is showing, restarts on each visit, and stays on its poster for visitors who prefer reduced motion (`src/modules/deck.ts`).
 5. Add the page to `build.rollupOptions.input` in `vite.config.ts`.
-6. Point the home page card at `./work/<name>/`, and set the previous study's "Next study" link.
+6. Point the home page card at `./work/<name>/`, and set the "Next study" links (today: Video Highlights → Tattle → Video Highlights).
 
 ## Deploy
 
