@@ -91,27 +91,58 @@ export function initDeck(root: HTMLElement): void {
     then?.();
   }
 
-  // Slide videos (muted, looping) play only while their slide is showing, and start from the top
-  // each visit. With reduced motion they stay on their poster; a click/tap plays or pauses them.
+  // Slide videos loop while their slide is showing and restart on each visit. They start muted
+  // (browsers block autoplay with sound); the sound button turns sound on for every clip in the deck.
+  // With reduced motion they stay on their poster until the play button is pressed.
   const reduced = prefersReducedMotion();
+  let soundOn = false;
+  const players = [...root.querySelectorAll<HTMLElement>('[data-player]')];
+  const syncPlayer = (player: HTMLElement) => {
+    const video = player.querySelector('video');
+    if (!video) return;
+    const playBtn = player.querySelector('[data-video-play]');
+    const muteBtn = player.querySelector('[data-video-mute]');
+    player.classList.toggle('is-playing', !video.paused);
+    player.classList.toggle('is-muted', video.muted);
+    playBtn?.setAttribute('aria-label', video.paused ? 'Play video' : 'Pause video');
+    muteBtn?.setAttribute('aria-label', video.muted ? 'Turn sound on' : 'Turn sound off');
+  };
+  const playVideo = (video: HTMLVideoElement) => {
+    video.muted = !soundOn;
+    video.play().catch(() => {
+      // Sound not allowed yet (no tap on this page): fall back to muted playback.
+      if (!video.muted) {
+        video.muted = true;
+        video.play().catch(() => {});
+      }
+    });
+  };
+  players.forEach((player) => {
+    const video = player.querySelector('video');
+    if (!video) return;
+    ['play', 'pause', 'volumechange'].forEach((type) => video.addEventListener(type, () => syncPlayer(player)));
+    player.querySelector('[data-video-play]')?.addEventListener('click', () => {
+      if (video.paused) playVideo(video);
+      else video.pause();
+    });
+    player.querySelector('[data-video-mute]')?.addEventListener('click', () => {
+      soundOn = video.muted;
+      video.muted = !soundOn;
+      if (soundOn && video.paused) playVideo(video);
+    });
+    syncPlayer(player);
+  });
   const syncVideos = (slide: HTMLElement, active: boolean) => {
     slide.querySelectorAll('video').forEach((video) => {
+      if (active) video.muted = !soundOn;
       if (active && !reduced) {
-        video.play().catch(() => {});
+        playVideo(video);
       } else if (!video.paused || video.currentTime > 0) {
         video.pause();
         if (!active) video.currentTime = 0;
       }
     });
   };
-  if (reduced) {
-    root.querySelectorAll<HTMLVideoElement>('[data-slide] video').forEach((video) => {
-      video.addEventListener('click', () => {
-        if (video.paused) video.play().catch(() => {});
-        else video.pause();
-      });
-    });
-  }
 
   function show(i: number, updateHash: boolean): void {
     const from = index;
